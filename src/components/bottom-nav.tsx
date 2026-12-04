@@ -4,25 +4,34 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { NAV_ITEMS } from "./nav-items";
 
-/** Navegación inferior tipo app (solo móvil). */
+/** Navegación inferior tipo app (solo móvil): barra flotante en forma de pastilla. */
 export function BottomNav() {
   const pathname = usePathname();
   return (
     <nav
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-line bg-bg/80 backdrop-blur-xl"
-      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      aria-label="Secciones"
+      className="md:hidden fixed inset-x-3 z-40 rounded-full border border-line bg-surface/85 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.18)]"
+      style={{ bottom: "calc(env(safe-area-inset-bottom) + 0.75rem)" }}
     >
-      <ul className="grid grid-cols-6">
+      <ul className="grid grid-cols-6 p-1">
         {NAV_ITEMS.map((item) => {
           const active = pathname.startsWith(item.href) || (item.href === "/juegos" && pathname.startsWith("/palabra-oculta"));
           return (
             <li key={item.href}>
-              <Link href={item.href} className="relative flex flex-col items-center gap-0.5 py-2.5 text-[10px] min-[360px]:text-[11px] font-medium whitespace-nowrap tracking-tight">
+              <Link
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className="relative flex flex-col items-center gap-0.5 rounded-full py-1.5 text-[9.5px] min-[380px]:text-[10px] font-medium whitespace-nowrap tracking-tight"
+              >
                 {active && (
-                  <motion.span layoutId="bottom-pill" className="absolute top-0 h-0.5 w-10 rounded-full bg-lime shadow-[0_0_12px_var(--lime)]" />
+                  <motion.span
+                    layoutId="bottom-pill"
+                    className="absolute inset-0 rounded-full bg-lime/15 ring-1 ring-lime/40"
+                    transition={{ type: "spring", stiffness: 500, damping: 38 }}
+                  />
                 )}
-                <span className={`text-lg leading-none ${active ? "text-lime" : "text-muted"}`}>{item.icon}</span>
-                <span className={active ? "text-text" : "text-muted"}>{item.label}</span>
+                <span className={`relative text-lg leading-none ${active ? "text-lime" : "text-muted"}`}>{item.icon}</span>
+                <span className={`relative ${active ? "text-text font-bold" : "text-muted"}`}>{item.label}</span>
               </Link>
             </li>
           );
