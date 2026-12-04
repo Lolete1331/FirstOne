@@ -193,13 +193,11 @@ export function OcultaView({ day: askedDay }: { day?: string }) {
           <p className="mt-1 font-[family-name:'EB_Garamond'] italic text-[#6b6256]">
             {info ? `Una palabra de ${length} letras · ${MAX_ATTEMPTS} intentos` : "Cargando…"}
           </p>
-          {info && !info.today ? (
+          {info && !info.today && (
             <p className="mt-1 text-xs text-[#8a7a5c]">
               Puedes jugarla, pero la clasificación solo cuenta a quien la encontró ese día.{" "}
               <Link href="/palabra-oculta" className="underline">Ir a la de hoy</Link>
             </p>
-          ) : (
-            !game.finished && <NextWord className="mt-1 text-xs text-[#8a7a5c]" />
           )}
         </header>
 

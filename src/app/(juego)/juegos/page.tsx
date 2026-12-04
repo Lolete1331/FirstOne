@@ -72,25 +72,21 @@ const GAMES = [
 export default function JuegosPage() {
   return (
     <div className="pt-8 max-w-3xl mx-auto">
-      <p className="text-center text-[11px] uppercase tracking-[0.3em] text-muted">Cada día, nuevos</p>
-      <h1 className="mt-1 text-center font-[family-name:'Cormorant_Garamond'] font-bold text-5xl sm:text-6xl">Juegos de palabras</h1>
-      <p className="mt-2 text-center font-[family-name:'EB_Garamond'] italic text-lg text-muted">
-        Para jugar con el español un ratito al día. Cambian todos a la vez, a medianoche (hora universal).
-      </p>
+      <h1 className="text-center font-[family-name:'Cormorant_Garamond'] font-bold text-4xl sm:text-6xl">Juegos de palabras</h1>
+      <p className="mt-1 text-center font-[family-name:'EB_Garamond'] italic text-lg text-muted">Nuevos cada día.</p>
       <StreakBanner />
-      <ul className="mt-6 grid gap-4 md:grid-cols-2">
+      <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">
         {GAMES.map((g) => (
           <li key={g.href}>
             <Link
               href={g.href}
-              className="group h-full flex items-center gap-4 rounded-3xl border-2 border-[#d9c9a3] bg-[#f7f0e1] text-[#2b2622] p-5 hover:-translate-y-1 transition-transform"
+              className="group h-full flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-1 sm:gap-4 rounded-2xl sm:rounded-3xl border-2 border-[#d9c9a3] bg-[#f7f0e1] text-[#2b2622] px-3 py-4 sm:p-5 hover:-translate-y-1 transition-transform"
             >
-              <span className="text-4xl sm:text-5xl">{g.icon}</span>
+              <span className="text-3xl sm:text-5xl" aria-hidden>{g.icon}</span>
               <div className="flex-1 min-w-0">
-                <h2 className="font-[family-name:'Cormorant_Garamond'] font-bold text-2xl sm:text-3xl leading-tight">{g.title}</h2>
-                <p className="mt-1 text-[#4a4a4a] leading-relaxed">{g.text}</p>
+                <h2 className="font-[family-name:'Cormorant_Garamond'] font-bold text-xl sm:text-3xl leading-tight">{g.title}</h2>
+                <p className="hidden sm:block mt-1 text-[#4a4a4a] leading-relaxed">{g.text}</p>
               </div>
-
             </Link>
           </li>
         ))}

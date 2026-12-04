@@ -186,7 +186,7 @@ function Game({ day, isToday }: { day: string; isToday: boolean }) {
         )}
         <div className="text-center">
           {isToday ? (
-            <NextDay label="Palabras nuevas" />
+            <NextDay label="Palabras nuevas" done={allDone} />
           ) : (
             <p className="mt-4 text-sm text-[#6b6256]">
               Día anterior · <Link href="/juegos/ahorcado" className="underline">Ir al de hoy</Link>

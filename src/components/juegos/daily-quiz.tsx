@@ -199,7 +199,7 @@ function Quiz({ config, day, isToday }: { config: QuizConfig; day: string; isTod
         )}
         <div className="text-center">
           {isToday ? (
-            <NextDay label="Nuevas preguntas" />
+            <NextDay label="Nuevas preguntas" done={done && showSummary} />
           ) : (
             <p className="mt-4 text-sm text-[#6b6256]">
               Día anterior · <Link href={config.path} className="underline">Ir al de hoy</Link>

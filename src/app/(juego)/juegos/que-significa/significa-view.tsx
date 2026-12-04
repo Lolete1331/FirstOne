@@ -181,7 +181,7 @@ function SignificaGame({ day }: { day?: string }) {
               Palabras de un día anterior · <Link href="/juegos/que-significa" className="underline">Ir a las de hoy</Link>
             </p>
           ) : (
-            <NextDay label="Palabras nuevas" />
+            <NextDay label="Palabras nuevas" done={done && showSummary} />
           )}
         </div>
       </PaperCard>

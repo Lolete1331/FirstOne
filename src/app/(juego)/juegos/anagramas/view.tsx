@@ -223,7 +223,7 @@ function Game({ day: askedDay }: { day?: string }) {
 
         <div className="text-center">
           {isToday ? (
-            <NextDay label="Letras nuevas" />
+            <NextDay label="Letras nuevas" done={state.gaveUp || state.found.length === data.words.length} />
           ) : (
             <p className="mt-4 text-sm text-[#6b6256]">
               Día anterior · <Link href="/juegos/anagramas" className="underline">Ir al de hoy</Link>

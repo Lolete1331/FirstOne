@@ -242,7 +242,7 @@ function Board({ day, isToday }: { day: string; isToday: boolean }) {
         )}
         <div className="text-center">
           {isToday ? (
-            <NextDay label="Nueva sopa" />
+            <NextDay label="Nueva sopa" done={done} />
           ) : (
             <p className="mt-4 text-sm text-[#6b6256]">
               Sopa de un día anterior · <Link href="/juegos/sopa-de-letras" className="underline">Ir a la de hoy</Link>
