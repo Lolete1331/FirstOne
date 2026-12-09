@@ -37,7 +37,9 @@ export type IconName =
   | "estrella"
   | "rayo"
   | "diana"
-  | "salvavidas";
+  | "salvavidas"
+  | "foto"
+  | "menu";
 
 const P: Record<IconName, React.ReactNode> = {
   corona: <path d="M3 18 L4.5 7 L9 11.5 L12 5 L15 11.5 L19.5 7 L21 18 Z M3 21 H21" />,
@@ -223,6 +225,18 @@ const P: Record<IconName, React.ReactNode> = {
       <path d="M4 7 H13 M17 7 H20 M4 17 H7 M11 17 H20" />
       <circle cx={15} cy={7} r={2.3} />
       <circle cx={9} cy={17} r={2.3} />
+    </>
+  ),
+  foto: (
+    <>
+      <path d="M4 8 H7 L8.5 5.5 H15.5 L17 8 H20 V19 H4 Z" />
+      <circle cx={12} cy={13} r={3.2} />
+    </>
+  ),
+  menu: (
+    <>
+      <rect x={3} y={15} width={18} height={6} rx={3} />
+      <path d="M7 18 H7.01 M12 18 H12.01 M17 18 H17.01 M6 4 H18 M6 9 H14" />
     </>
   ),
   pluma: (

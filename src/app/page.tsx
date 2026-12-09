@@ -10,6 +10,7 @@ import { LegalLinks } from "@/components/legal/legal-links";
 import { LEGAL } from "@/lib/legal";
 import { GroupInviteBanner } from "@/components/grupos/invite-banner";
 import { WordChallengersBanner } from "@/components/racha/challengers-banner";
+import { NovedadesDialog } from "@/components/novedades/novedades";
 
 export const metadata: Metadata = {
   title: { absolute: "FirstOne — juega con las palabras del español" },
@@ -23,6 +24,7 @@ export default function Portada() {
       <div className="fo-backdrop" aria-hidden />
       <GroupInviteBanner />
       <WordChallengersBanner />
+      <NovedadesDialog />
       <main className="flex-1 w-full max-w-2xl mx-auto px-4 py-10 sm:py-16 flex flex-col">
         <div className="flex justify-end -mt-4 mb-2">
           <ThemeToggle />
