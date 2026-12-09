@@ -100,7 +100,7 @@ function SignificaGame({ day }: { day?: string }) {
 
   return (
     <div className="pt-6 pb-4 max-w-xl mx-auto">
-      <PaperCard kicker={`N.º ${quiz.number} · Palabras curiosas${day ? " · día anterior" : ""}`} title="¿Qué significa?" subtitle={`${total} palabras · elige la definición correcta`}>
+      <PaperCard ill="significa" kicker={`N.º ${quiz.number} · Palabras curiosas${day ? " · día anterior" : ""}`} title="¿Qué significa?" subtitle={`${total} palabras · elige la definición correcta`}>
         {/* Progreso */}
         <div className="mt-4 flex justify-center gap-2">
           {quiz.questions.map((qq, i) => {

@@ -168,7 +168,7 @@ function Board({ day, isToday }: { day: string; isToday: boolean }) {
 
   return (
     <div className="pt-6 pb-4 max-w-xl mx-auto">
-      <PaperCard
+      <PaperCard ill="sopa"
         kicker={`N.º ${sopa.number} · Sopa de letras${isToday ? "" : " · día anterior"}`}
         title={sopa.theme}
         subtitle={<>Encuentra las {sopa.words.length} palabras · arrastra el dedo o toca la primera y la última letra</>}

@@ -2,15 +2,32 @@
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { useRpc } from "@/lib/hooks/use-rpc";
+import { Illustration, type IllustrationName } from "./illustrations";
 
-export function PageTitle({ kicker, title, accent, children }: { kicker?: string; title: string; accent?: string; children?: ReactNode }) {
+export function PageTitle({
+  kicker,
+  title,
+  accent,
+  ill,
+  children,
+}: {
+  kicker?: string;
+  title: string;
+  accent?: string;
+  /** Dibujo propio que acompaña al título. */
+  ill?: IllustrationName;
+  children?: ReactNode;
+}) {
   return (
-    <div className="pt-8">
-      {kicker && <p className="text-xs uppercase tracking-[0.2em] text-muted">{kicker}</p>}
-      <h1 className="mt-2 font-display font-black text-4xl sm:text-5xl tracking-tight">
-        {title} {accent && <span className="text-gradient">{accent}</span>}
-      </h1>
-      {children && <div className="mt-2 text-muted">{children}</div>}
+    <div className="pt-8 flex items-center gap-4">
+      {ill && <Illustration name={ill} className="size-16 sm:size-20 shrink-0 text-text [--ill-accent:var(--gold)]" />}
+      <div className="min-w-0">
+        {kicker && <p className="text-xs uppercase tracking-[0.2em] text-muted">{kicker}</p>}
+        <h1 className="mt-1 font-display font-black text-4xl sm:text-5xl tracking-tight">
+          {title} {accent && <span className="text-gradient">{accent}</span>}
+        </h1>
+        {children && <div className="mt-2 text-muted">{children}</div>}
+      </div>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { NAV_ITEMS } from "./nav-items";
+import { NavIcon } from "./illustrations";
 import { useAuth } from "./auth-provider";
 import { CountdownChip } from "./countdown";
 import { ThemeToggle } from "./theme-toggle";
@@ -58,7 +59,7 @@ export function Header() {
                 {active && (
                   <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-lime" transition={{ type: "spring", stiffness: 400, damping: 32 }} />
                 )}
-                <span className="relative">{item.label}</span>
+                <span className="relative inline-flex items-center gap-1.5"><NavIcon name={item.icon} className="size-4" />{item.label}</span>
               </Link>
             );
           })}

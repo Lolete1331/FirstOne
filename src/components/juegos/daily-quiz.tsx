@@ -3,6 +3,14 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { DefinitionButton } from "@/components/definition-button";
 import { PaperCard } from "./paper";
+import type { IllustrationName } from "@/components/illustrations";
+
+const QUIZ_ILL: Record<string, IllustrationName> = {
+  "/juegos/existe": "existe",
+  "/juegos/refranes": "refranes",
+  "/juegos/intrusa": "intrusa",
+  "/juegos/b-o-v": "bov",
+};
 import { NextDay } from "./next-day";
 import { ArchiveLinks, type DayBadge } from "./day-archive";
 import { dayKey, dayNumber } from "@/lib/oculta/game";
@@ -105,7 +113,7 @@ function Quiz({ config, day, isToday }: { config: QuizConfig; day: string; isTod
 
   return (
     <div className="pt-6 pb-4 max-w-xl mx-auto">
-      <PaperCard kicker={`N.º ${dayNumber(day)}${isToday ? "" : " · día anterior"}`} title={config.title} subtitle={config.subtitle}>
+      <PaperCard kicker={`N.º ${dayNumber(day)}${isToday ? "" : " · día anterior"}`} ill={QUIZ_ILL[config.path]} title={config.title} subtitle={config.subtitle}>
         <div className="mt-4 flex justify-center gap-2">
           {items.map((it, i) => {
             const a = answers[i];

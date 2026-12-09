@@ -21,7 +21,7 @@ export function GroupsView() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <PageTitle kicker="Compite con los tuyos" title="Grupos" accent="👥">
+      <PageTitle ill="grupos" kicker="Compite con los tuyos" title="Grupos">
         Crea un grupo para tu clase, tus amigos o tu familia, o busca uno y pide entrar. Cada grupo tiene su propia clasificación,
         y los grupos compiten entre sí.
       </PageTitle>

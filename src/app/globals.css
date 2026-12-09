@@ -397,7 +397,7 @@ body {
   --line: rgb(43 38 34 / 0.14);
   --text: #2b2622;
   --muted: #6b6256;
-  --lime: #2b2622;     /* botones principales: tinta */
+  --lime: #8c2f39;     /* botones principales y detalles: burdeos */
   --pink: #8c2f39;     /* burdeos */
   --cyan: #3e5c76;     /* azul tinta */
   --violet: #5a4a7a;
@@ -440,10 +440,10 @@ body {
   background: none;
   -webkit-background-clip: initial;
   background-clip: initial;
-  color: #8a6d22;
+  color: #8c2f39;
 }
 [data-theme="clasico"] .glow-lime {
-  box-shadow: 0 2px 0 rgb(43 38 34 / 0.25);
+  box-shadow: 0 2px 0 rgb(90 24 32 / 0.35), 0 8px 20px rgb(140 47 57 / 0.18);
 }
 [data-theme="clasico"] .card {
   background: var(--surface);

@@ -16,7 +16,12 @@ export type IllustrationName =
   | "refranes"
   | "intrusa"
   | "bov"
-  | "ahorcado";
+  | "ahorcado"
+  | "envivo"
+  | "ranking"
+  | "historial"
+  | "estadisticas"
+  | "grupos";
 
 const A = "var(--ill-accent, #e6c36a)";
 
@@ -144,6 +149,50 @@ const DRAW: Record<IllustrationName, React.ReactNode> = {
       <path d="M70 100 H80 M86 100 H96 M102 100 H112" stroke="currentColor" strokeWidth={4} strokeLinecap="round" />
     </>
   ),
+  envivo: (
+    <>
+      <circle cx={60} cy={60} r={12} fill={A} stroke="currentColor" strokeWidth={3} />
+      <path d="M38 38 a32 32 0 0 0 0 44 M82 38 a32 32 0 0 1 0 44" stroke="currentColor" strokeWidth={5} fill="none" strokeLinecap="round" />
+      <path d="M24 24 a52 52 0 0 0 0 72 M96 24 a52 52 0 0 1 0 72" stroke="currentColor" strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.55} />
+    </>
+  ),
+  ranking: (
+    <>
+      <rect x={44} y={44} width={32} height={62} rx={3} fill={A} stroke="currentColor" strokeWidth={4} />
+      <rect x={12} y={64} width={32} height={42} rx={3} fill="none" stroke="currentColor" strokeWidth={4} />
+      <rect x={76} y={76} width={32} height={30} rx={3} fill="none" stroke="currentColor" strokeWidth={4} />
+      <text x={60} y={78} textAnchor="middle" dominantBaseline="middle" fontFamily="Georgia, serif" fontWeight={700} fontSize={24} fill="#2b2622">1</text>
+      <text x={28} y={88} textAnchor="middle" dominantBaseline="middle" fontFamily="Georgia, serif" fontWeight={700} fontSize={18} fill="currentColor">2</text>
+      <text x={92} y={93} textAnchor="middle" dominantBaseline="middle" fontFamily="Georgia, serif" fontWeight={700} fontSize={16} fill="currentColor">3</text>
+      <path d="M48 32 L52 16 L60 26 L68 16 L72 32 Z" fill={A} stroke="currentColor" strokeWidth={3} strokeLinejoin="round" />
+    </>
+  ),
+  historial: (
+    <>
+      <path d="M38 14 H82 M38 106 H82" stroke="currentColor" strokeWidth={5} strokeLinecap="round" />
+      <path d="M42 14 C42 44 58 50 58 60 C58 70 42 76 42 106 M78 14 C78 44 62 50 62 60 C62 70 78 76 78 106" stroke="currentColor" strokeWidth={4} fill="none" />
+      <path d="M48 32 H72 L60 54 Z" fill={A} />
+      <path d="M46 102 C50 88 70 88 74 102 Z" fill={A} />
+    </>
+  ),
+  estadisticas: (
+    <>
+      <path d="M14 104 H106" stroke="currentColor" strokeWidth={4} strokeLinecap="round" />
+      <rect x={22} y={66} width={18} height={38} rx={3} fill="none" stroke="currentColor" strokeWidth={4} />
+      <rect x={51} y={40} width={18} height={64} rx={3} fill={A} stroke="currentColor" strokeWidth={4} />
+      <rect x={80} y={54} width={18} height={50} rx={3} fill="none" stroke="currentColor" strokeWidth={4} />
+      <path d="M22 44 L48 24 L70 32 L100 14" stroke="currentColor" strokeWidth={3} fill="none" strokeLinecap="round" strokeDasharray="2 6" />
+    </>
+  ),
+  grupos: (
+    <>
+      <circle cx={34} cy={46} r={12} fill="none" stroke="currentColor" strokeWidth={4} />
+      <circle cx={86} cy={46} r={12} fill="none" stroke="currentColor" strokeWidth={4} />
+      <path d="M12 96 C12 76 22 66 34 66 C42 66 48 70 50 74 M108 96 C108 76 98 66 86 66 C78 66 72 70 70 74" stroke="currentColor" strokeWidth={4} fill="none" strokeLinecap="round" />
+      <circle cx={60} cy={40} r={15} fill={A} stroke="currentColor" strokeWidth={4} />
+      <path d="M32 104 C32 80 44 66 60 66 C76 66 88 80 88 104 Z" fill={A} stroke="currentColor" strokeWidth={4} strokeLinejoin="round" />
+    </>
+  ),
 };
 
 export function Illustration({ name, className, ...rest }: { name: IllustrationName } & SVGProps<SVGSVGElement>) {
@@ -162,5 +211,53 @@ export const CARD_TONES = {
   tinta: "bg-[#2b2622] text-[#f7f0e1] [--ill-accent:#d9b04f]",
   dorado: "bg-[#b08a2e] text-[#2b2622] [--ill-accent:#f7f0e1]",
   teja: "bg-[#a4532c] text-[#f7f0e1] [--ill-accent:#f0d27a]",
+  papel: "bg-[#fbf6ea] text-[#2b2622] border-2 border-[#d9c9a3] [--ill-accent:#d9b04f]",
 } as const;
 export type CardTone = keyof typeof CARD_TONES;
+
+/** Iconos pequeños del menú (mismo trazo que los dibujos). */
+export type NavIconName = "jugar" | "juegos" | "envivo" | "ranking" | "historial" | "estadisticas";
+const NAV_PATHS: Record<NavIconName, React.ReactNode> = {
+  jugar: (
+    <>
+      <path d="M8 2 L11 9 M16 2 L13 9" />
+      <circle cx={12} cy={15} r={6} />
+      <path d="M11 13 L12.5 12 V18" />
+    </>
+  ),
+  juegos: (
+    <>
+      <rect x={2.5} y={6} width={9} height={9} rx={2} transform="rotate(-8 7 10.5)" />
+      <rect x={12.5} y={9} width={9} height={9} rx={2} transform="rotate(8 17 13.5)" />
+    </>
+  ),
+  envivo: (
+    <>
+      <circle cx={12} cy={12} r={2.5} />
+      <path d="M7.5 7.5 a6.5 6.5 0 0 0 0 9 M16.5 7.5 a6.5 6.5 0 0 1 0 9 M4.5 4.5 a10.5 10.5 0 0 0 0 15 M19.5 4.5 a10.5 10.5 0 0 1 0 15" />
+    </>
+  ),
+  ranking: (
+    <>
+      <path d="M9 21 V9 H15 V21 M3 21 V13 H9 M15 21 V16 H21 V21 M2 21 H22" />
+      <path d="M10 5 L11 2.5 L12 4 L13 2.5 L14 5 Z" />
+    </>
+  ),
+  historial: (
+    <>
+      <path d="M7 3 H17 M7 21 H17 M8 3 C8 9 12 10 12 12 C12 14 8 15 8 21 M16 3 C16 9 12 10 12 12 C12 14 16 15 16 21" />
+    </>
+  ),
+  estadisticas: (
+    <>
+      <path d="M3 21 H21 M6 21 V13 M12 21 V6 M18 21 V10" strokeWidth={3} />
+    </>
+  ),
+};
+export function NavIcon({ name, className }: { name: NavIconName; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={className} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      {NAV_PATHS[name]}
+    </svg>
+  );
+}

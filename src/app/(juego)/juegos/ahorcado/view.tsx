@@ -112,7 +112,7 @@ function Game({ day, isToday }: { day: string; isToday: boolean }) {
 
   return (
     <div className="pt-6 pb-4 max-w-xl mx-auto">
-      <PaperCard
+      <PaperCard ill="ahorcado"
         kicker={`N.º ${dayNumber(day)} · El ahorcado${isToday ? "" : " · día anterior"}`}
         title="El ahorcado"
         subtitle={`Tres palabras. Para cada una, ${MAX_MISSES} fallos como mucho.`}

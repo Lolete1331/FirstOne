@@ -91,7 +91,7 @@ export function GroupView({ code }: { code: string }) {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <PageTitle kicker={`Grupo · código ${g.code}`} title={g.name}>
+      <PageTitle ill="grupos" kicker={`Grupo · código ${g.code}`} title={g.name}>
         {g.members} {g.members === 1 ? "persona" : "personas"} · creado por @{g.owner} · {g.is_public ? "visible en el buscador" : "privado"}
       </PageTitle>
 
