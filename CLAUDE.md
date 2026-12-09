@@ -26,7 +26,7 @@ Páginas legales (`/privacidad`, `/aviso-legal`, `/cookies`): el responsable y e
 
 El entorno cloud **"FirstOne"** permite `api.supabase.com`, `api.vercel.com` y `es.wiktionary.org`,
 con tokens guardados como secretos de red (el proxy los inyecta; nunca pedirlos por el chat).
-Los tokens de Supabase y Vercel **caducan** (~30 días desde el 10-nov-2026): si una llamada
+Los tokens de Supabase y Vercel **caducan** (renovados el 9-dic-2026; revisar su caducidad en cada panel): si una llamada
 devuelve 401, pide uno nuevo con `request_credential` explicando al usuario cómo crearlo
 (Supabase: supabase.com/dashboard/account/tokens · Vercel: vercel.com/account/settings/tokens).
 
@@ -175,4 +175,4 @@ a las estadísticas (pendiente de decidir).
   `visible=true`, no `getByText` a secas. Al volver de otra página, el estado (p. ej. la medalla abierta) se conserva.
 - Playwright: escribe letras como «ñ» con `pressSequentially`, no con `press`.
 - Wikcionario limita (429) desde la IP del sandbox: por eso las definiciones se cachean en `word_definitions`.
-- Los tokens de Supabase y Vercel caducan hacia el **10-dic-2026**.
+- Tokens de Supabase y Vercel renovados el 9-dic-2026 (los anteriores caducaban el 10-dic).
