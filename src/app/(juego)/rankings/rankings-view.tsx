@@ -5,10 +5,11 @@ import { motion } from "motion/react";
 import { useRpc } from "@/lib/hooks/use-rpc";
 import { Empty, PageTitle, Skeleton, Tabs, YearSelect } from "@/components/ui";
 import { MedalBadge } from "@/components/medal";
+import { Avatar } from "@/components/avatar";
 import { countryFlag, countryName } from "@/lib/countries";
 import { currentGameYear } from "@/lib/time/year";
 
-type UserRow = { rank: number; username: string; country: string | null; medals: number; words: number };
+type UserRow = { rank: number; username: string; country: string | null; medals: number; words: number; avatar?: string | null };
 type CountryRow = { rank: number; country: string; medals: number; words: number; players: number };
 
 const podium = ["from-[#FFF3C4] via-gold to-[#C77800] text-[#5A3700]", "from-white via-[#C9CED6] to-[#7D8590] text-[#2A2F36]", "from-[#FFD2A8] via-[#D9894A] to-[#8A4A1C] text-[#3A1C06]"];
@@ -59,8 +60,11 @@ export function RankingsView() {
                   className={`flex items-center gap-3 px-2 py-2.5 border-b border-line/60 ${u.rank === 1 ? "bg-gold/5 rounded-xl" : ""}`}
                 >
                   <RankBadge rank={u.rank} />
-                  <Link href={`/u/${u.username}`} className="font-display font-bold truncate hover:text-lime">
-                    {countryFlag(u.country)} @{u.username}
+                  <Link href={`/u/${u.username}`} className="flex items-center gap-2.5 min-w-0 font-display font-bold hover:text-lime">
+                    <Avatar username={u.username} path={u.avatar} className="size-9 text-sm" />
+                    <span className="truncate">
+                      {countryFlag(u.country)} @{u.username}
+                    </span>
                   </Link>
                   <span className="ml-auto flex items-center gap-4 shrink-0">
                     <span className="flex items-center gap-1.5 font-mono font-bold text-lg">
