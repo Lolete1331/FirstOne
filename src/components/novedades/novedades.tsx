@@ -5,9 +5,12 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { Icon, IconTile, type IconName } from "@/components/icons";
 
-/** Aviso de novedades: se enseña una vez por dispositivo hasta esta fecha (fin del 16-dic-2026, hora de España). */
+/** Aviso de novedades: sale una vez en cada una de las 3 primeras entradas (visitas) de cada dispositivo,
+ *  hasta esta fecha (fin del 16-dic-2026, hora de España). Si pulsa «Poner mi foto», ya no vuelve. */
 const UNTIL = Date.parse("2026-12-16T23:00:00Z");
-const KEY = "fo-novedades-2026-12";
+const KEY = "fo-novedades-2026-12"; // nº de entradas en que ya salió (localStorage)
+const SESSION_KEY = "fo-novedades-visto"; // ya salió en esta entrada (sessionStorage)
+const TIMES = 3;
 
 const ITEMS: { icon: IconName; title: string; text: string }[] = [
   { icon: "estrella", title: "Nuevo aspecto", text: "Más limpio, con el verde de FirstOne y dibujos propios. ¿Prefieres el de antes? Cámbialo en el botón de Pantalla, arriba." },
@@ -21,13 +24,22 @@ export function NovedadesDialog() {
 
   useEffect(() => {
     if (Date.now() > UNTIL) return;
-    let seen = false;
+    let shown = 0;
     try {
-      seen = localStorage.getItem(KEY) === "1";
-    } catch {}
-    if (seen) return;
-    // Un momento de espera para que primero se vea la página.
-    const t = setTimeout(() => setOpen(true), 700);
+      if (sessionStorage.getItem(SESSION_KEY) === "1") return;
+      shown = Number(localStorage.getItem(KEY)) || 0;
+    } catch {
+      return;
+    }
+    if (shown >= TIMES) return;
+    // Un momento de espera para que primero se vea la página; se apunta al salir de verdad.
+    const t = setTimeout(() => {
+      try {
+        sessionStorage.setItem(SESSION_KEY, "1");
+        localStorage.setItem(KEY, String(shown + 1));
+      } catch {}
+      setOpen(true);
+    }, 700);
     return () => clearTimeout(t);
   }, []);
 
@@ -36,8 +48,12 @@ export function NovedadesDialog() {
 
   function close() {
     setOpen(false);
+  }
+
+  function goToPhoto() {
+    setOpen(false);
     try {
-      localStorage.setItem(KEY, "1");
+      localStorage.setItem(KEY, String(TIMES));
     } catch {}
   }
 
@@ -91,7 +107,7 @@ export function NovedadesDialog() {
         </div>
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <Link href={photoHref} onClick={close} className="rounded-full bg-lime text-black font-bold px-5 py-2.5">
+          <Link href={photoHref} onClick={goToPhoto} className="rounded-full bg-lime text-black font-bold px-5 py-2.5">
             {profile ? "Poner mi foto" : "Entrar y poner foto"}
           </Link>
           <button onClick={close} className="rounded-full border border-line px-5 py-2.5 font-bold text-sm">

@@ -111,8 +111,8 @@ devuelve 401, pide uno nuevo con `request_credential` explicando al usuario cóm
   `set_avatar`, máx. 10 cambios/día). Columnas `profiles.avatar_*` (protegidas por trigger). Denuncias: `report_avatar`
   (3 distintas la ocultan, `avatar_reports`); el admin revisa en /admin «Fotos denunciadas» (`admin_moderate_avatar`,
   `/api/avatar/moderate`). Componente `Avatar` en cabecera y perfil.
-- Aviso de novedades (9-dic): `src/components/novedades/novedades.tsx` (ventana en portada y `(juego)`, una vez por dispositivo,
-  localStorage `fo-novedades-2026-12`, se apaga sola tras el 16-dic-2026). Para otro aviso: cambiar `KEY`, `UNTIL` y textos.
+- Aviso de novedades (9-dic): `src/components/novedades/novedades.tsx` (ventana en portada y `(juego)`, sale una vez en cada una de las 3 primeras
+  entradas de cada dispositivo: contador en localStorage `fo-novedades-2026-12`, sessionStorage `fo-novedades-visto`; «Poner mi foto» lo apaga; se apaga sola tras el 16-dic-2026). Para otro aviso: cambiar `KEY`, `UNTIL` y textos.
 - `/diploma/[palabra]/[año]` diploma imprimible (A4 apaisado, estilo clásico) para el dueño de una palabra;
   el botón solo lo ve el dueño (resultado de la medalla e historial). Nombre opcional, no se guarda.
 
