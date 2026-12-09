@@ -85,6 +85,18 @@ export default function PrivacidadPage() {
             </tr>
             <tr>
               <td>
+                <b>Tu foto de perfil</b> (solo si decides ponerla)
+              </td>
+              <td>
+                Que te reconozcan en el juego. Es <b>pública</b>: sale en tu perfil y en la cabecera. Tu móvil la recorta y la
+                reduce antes de enviarla, y así se borran los datos ocultos de la foto (como el lugar donde se hizo). No pongas
+                fotos de otras personas sin su permiso. Si alguien la denuncia por ofensiva, la revisamos y podemos quitarla;
+                de las denuncias guardamos quién denunció a quién y cuándo.
+              </td>
+              <td>Hasta que la cambies o la quites (desde tu perfil, cuando quieras), o mientras tengas cuenta.</td>
+            </tr>
+            <tr>
+              <td>
                 <b>Tu dirección IP</b>
               </td>
               <td>Evitar abusos (limitar cuántas palabras se envían por minuto desde una misma conexión).</td>
@@ -114,7 +126,7 @@ export default function PrivacidadPage() {
       <p>Usamos servicios de terceros que solo tratan los datos siguiendo nuestras instrucciones:</p>
       <ul>
         <li>
-          <b>Supabase</b>: base de datos y sistema de inicio de sesión. Los datos se guardan en servidores de la Unión Europea
+          <b>Supabase</b>: base de datos, sistema de inicio de sesión y almacén de las fotos de perfil. Los datos se guardan en servidores de la Unión Europea
           (París).
         </li>
         <li>

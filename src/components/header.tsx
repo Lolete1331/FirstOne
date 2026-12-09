@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { NAV_ITEMS } from "./nav-items";
+import { Avatar } from "./avatar";
 import { Icon } from "./icons";
 import { useAuth } from "./auth-provider";
 import { CountdownChip } from "./countdown";
@@ -81,9 +82,7 @@ export function Header() {
               href={`/u/${profile.username}`}
               className="min-w-0 flex items-center gap-2 rounded-full bg-surface-2 border border-line pl-1 pr-3 py-1 hover:border-lime/60 transition-colors"
             >
-              <span className="grid place-items-center size-7 rounded-full bg-gradient-to-br from-violet to-pink text-xs font-bold uppercase">
-                {profile.username[0]}
-              </span>
+              <Avatar username={profile.username} path={profile.avatar_hidden ? null : profile.avatar_path} className="size-7 text-xs" />
               <span className="text-sm font-medium max-w-[5.5rem] sm:max-w-24 truncate">
                 {countryFlag(profile.country)} @{profile.username}
               </span>

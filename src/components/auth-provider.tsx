@@ -11,6 +11,8 @@ export type Profile = {
   username_changes: number;
   is_admin: boolean;
   banned_at: string | null;
+  avatar_path: string | null;
+  avatar_hidden: boolean;
 };
 
 type AuthState = {
@@ -32,7 +34,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!u) return setProfile(null);
     const { data } = await getSupabase()
       .from("profiles")
-      .select("id, username, country, username_changes, is_admin, banned_at")
+      .select("id, username, country, username_changes, is_admin, banned_at, avatar_path, avatar_hidden")
       .eq("id", u.id)
       .maybeSingle();
     setProfile((data as Profile) ?? null);

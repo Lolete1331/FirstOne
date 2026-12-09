@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { useRpc } from "@/lib/hooks/use-rpc";
 import { ProfileExtras } from "./profile-extras";
+import { AvatarBlock } from "./avatar-block";
 import { useAuth } from "@/components/auth-provider";
 import { Empty, Skeleton, Tabs } from "@/components/ui";
 import { Medal } from "@/components/medal";
@@ -17,6 +18,7 @@ type ProfileRow = {
   medals_total: number;
   words_total: number;
   medals_this_year: number;
+  avatar: string | null;
 };
 type ClaimRow = { word: string; year: number; position: number; claimed_at: string; total: number };
 
@@ -45,9 +47,7 @@ export function ProfileView({ username }: { username: string }) {
       <div className="card relative overflow-hidden p-6 sm:p-8">
         <div className="absolute -right-10 -top-10 size-48 rounded-full bg-violet/30 blur-3xl" />
         <div className="relative flex flex-wrap items-center gap-4 sm:gap-5">
-          <span className="grid place-items-center size-14 sm:size-20 shrink-0 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-violet via-pink to-gold font-display font-black text-2xl sm:text-4xl uppercase">
-            {p.username[0]}
-          </span>
+          <AvatarBlock username={p.username} path={p.avatar} isMe={Boolean(isMe)} onChanged={profile.reload} />
           <div className="min-w-0 flex-1">
             <h1 className="font-display font-black text-2xl sm:text-4xl truncate">@{p.username}</h1>
             <p className="text-muted">

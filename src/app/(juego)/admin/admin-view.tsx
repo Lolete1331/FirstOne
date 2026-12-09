@@ -5,6 +5,7 @@ import { useAuth } from "@/components/auth-provider";
 import { useRpc } from "@/lib/hooks/use-rpc";
 import { getSupabase } from "@/lib/supabase/client";
 import { Empty, PageTitle, Skeleton } from "@/components/ui";
+import { Avatar } from "@/components/avatar";
 import { countryFlag } from "@/lib/countries";
 import { currentGameYear, timeAgo } from "@/lib/time/year";
 import { normalizeWord } from "@/lib/words/normalize";
@@ -124,6 +125,7 @@ function Panel({ myId }: { myId: string }) {
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Users myId={myId} onChange={bump} />
         <div className="space-y-6">
+          <AvatarReports />
           <HiddenWords onChange={bump} />
           <section className="card p-4">
             <h2 className="font-display font-bold text-lg">Registro</h2>
@@ -355,6 +357,52 @@ function HiddenWords({ onChange }: { onChange: () => void }) {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+type AvatarReport = { username: string; avatar_path: string; avatar_hidden: boolean; reports: number; last_report: string };
+
+/** Fotos de perfil denunciadas: quitar la foto o dejarla (borra las denuncias). */
+function AvatarReports() {
+  const list = useRpc<AvatarReport[]>("admin_avatar_reports", {});
+  const [busy, setBusy] = useState<string | null>(null);
+  const decide = async (username: string, keep: boolean) => {
+    if (!keep && !window.confirm(`¿Quitar la foto de @${username}?`)) return;
+    setBusy(username);
+    await fetch("/api/avatar/moderate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ username, keep }) });
+    setBusy(null);
+    list.reload();
+  };
+  return (
+    <section className="card p-4">
+      <h2 className="font-display font-bold text-lg">Fotos denunciadas</h2>
+      {list.loading && !list.data ? (
+        <Skeleton />
+      ) : !list.data?.length ? (
+        <p className="mt-2 text-sm text-muted">No hay fotos denunciadas.</p>
+      ) : (
+        <ul className="mt-2 divide-y divide-line">
+          {list.data.map((r) => (
+            <li key={r.username} className="flex items-center gap-3 py-2">
+              <Avatar username={r.username} path={r.avatar_path} className="size-12 text-lg" />
+              <div className="flex-1 min-w-0 text-sm">
+                <Link href={`/u/${r.username}`} className="font-bold hover:underline">@{r.username}</Link>
+                <p className="text-xs text-muted">
+                  {r.reports} {Number(r.reports) === 1 ? "denuncia" : "denuncias"} · {timeAgo(r.last_report)}
+                  {r.avatar_hidden && <b className="text-danger"> · oculta</b>}
+                </p>
+              </div>
+              <button disabled={busy === r.username} onClick={() => decide(r.username, true)} className="rounded-full border border-line px-3 py-1 text-xs">
+                Está bien
+              </button>
+              <button disabled={busy === r.username} onClick={() => decide(r.username, false)} className="rounded-full border border-danger/60 text-danger px-3 py-1 text-xs">
+                Quitar
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
