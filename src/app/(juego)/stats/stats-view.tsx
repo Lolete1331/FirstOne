@@ -57,7 +57,7 @@ export function StatsView() {
 
   return (
     <div>
-      <PageTitle ill="estadisticas" kicker={`Temporada ${year}`} title="Estadísticas">
+      <PageTitle kicker={`Temporada ${year}`} title="Estadísticas">
         <div className="mt-3">
           <YearSelect value={year} onChange={setYear} />
         </div>

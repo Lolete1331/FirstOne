@@ -3,7 +3,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { NAV_ITEMS } from "./nav-items";
-import { NavIcon } from "./illustrations";
 
 /** Navegación inferior tipo app (solo móvil): barra flotante en forma de pastilla. */
 export function BottomNav() {
@@ -31,7 +30,7 @@ export function BottomNav() {
                     transition={{ type: "spring", stiffness: 500, damping: 38 }}
                   />
                 )}
-                <NavIcon name={item.icon} className={`relative size-[22px] ${active ? "text-lime" : "text-muted"}`} />
+                <span className={`relative text-lg leading-none ${active ? "text-lime" : "text-muted"}`}>{item.icon}</span>
                 <span className={`relative ${active ? "text-text font-bold" : "text-muted"}`}>{item.label}</span>
               </Link>
             </li>

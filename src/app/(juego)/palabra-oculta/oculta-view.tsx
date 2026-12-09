@@ -6,7 +6,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { countryFlag } from "@/lib/countries";
 import { useNow } from "@/lib/hooks/use-now";
-import { Illustration } from "@/components/illustrations";
 import { foldWord, MAX_ATTEMPTS, msToNextDay, shareText, type Mark } from "@/lib/oculta/game";
 import type { GuessResponse, OcultaState, Row } from "@/lib/oculta/types";
 import { emptyLocal, readLocal, writeLocal, type Local } from "@/lib/oculta/local";
@@ -188,7 +187,6 @@ export function OcultaView({ day: askedDay }: { day?: string }) {
     <div className="oculta pt-6 pb-4 max-w-xl mx-auto">
       <div className="rounded-3xl border border-[#d9c9a3] bg-[#f7f0e1] text-[#2b2622] shadow-2xl px-4 sm:px-8 py-6">
         <header className="text-center">
-          <Illustration name="oculta" className="mx-auto -mt-1 mb-1 size-16 text-[#2b2622] [--ill-accent:#d9b04f]" />
           <p className="text-[11px] uppercase tracking-[0.3em] text-[#8a7a5c]">
             {info ? `N.º ${info.number} · ${formatDay(info.day)}${info.today ? "" : " · palabra anterior"}` : " "}
           </p>

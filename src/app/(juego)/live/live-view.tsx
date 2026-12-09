@@ -3,7 +3,6 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { useLiveFeed } from "@/lib/hooks/use-live-feed";
 import { FeedList, LiveDot } from "@/components/feed-list";
-import { Illustration } from "@/components/illustrations";
 
 export function LiveView() {
   const [onlyFirsts, setOnlyFirsts] = useState(false);
@@ -12,9 +11,7 @@ export function LiveView() {
   return (
     <div className="pt-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <Illustration name="envivo" className="size-16 sm:size-20 shrink-0 text-text [--ill-accent:var(--gold)]" />
-          <div>
+        <div>
           <p className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted">
             <LiveDot status={status} />
             {status === "live" ? "Conectado" : status === "connecting" ? "Conectando…" : "Sin conexión"}
@@ -23,7 +20,6 @@ export function LiveView() {
             En <span className="text-gradient">vivo</span>
           </h1>
           <p className="mt-1 text-muted">Cada palabra que se escribe en el mundo, al instante.</p>
-          </div>
         </div>
         <div className="flex items-center gap-3">
           <motion.div key={perMinute} initial={{ scale: 1.2 }} animate={{ scale: 1 }} className="card px-4 py-2 text-center">

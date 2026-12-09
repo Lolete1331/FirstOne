@@ -130,7 +130,7 @@ function Game({ day: askedDay }: { day?: string }) {
 
   return (
     <div className="pt-6 pb-4 max-w-xl mx-auto">
-      <PaperCard ill="anagramas"
+      <PaperCard
         kicker={`N.º ${dayNumber(data.day)} · Anagramas${isToday ? "" : " · día anterior"}`}
         title="Anagramas"
         subtitle={`Forma palabras de ${MIN_LEN} letras o más con estas 7. Cada letra, una vez.`}
