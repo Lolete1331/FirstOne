@@ -212,6 +212,7 @@ export const CARD_TONES = {
   dorado: "bg-[#b08a2e] text-[#2b2622] [--ill-accent:#f7f0e1]",
   teja: "bg-[#a4532c] text-[#f7f0e1] [--ill-accent:#f0d27a]",
   papel: "bg-[#fbf6ea] text-[#2b2622] border-2 border-[#d9c9a3] [--ill-accent:#d9b04f]",
+  vino: "bg-[#64202b] text-[#f6ead2] border-[1.5px] border-[#d9b04f]/80 shadow-[0_0_0_4px_#64202b,0_0_0_5px_rgb(217_176_79/0.3),0_10px_30px_rgb(0_0_0/0.25)] [--ill-accent:#e2bd5c]",
 } as const;
 export type CardTone = keyof typeof CARD_TONES;
 
