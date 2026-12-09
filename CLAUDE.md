@@ -153,7 +153,13 @@ a las estadísticas (pendiente de decidir).
    lectura) que avisa al móvil si BD ≥70 %, correos ≥70/día, pico ≥300 palabras/min, ≥500 cuentas/día, despliegue
    en error o tokens caducados. Además, «Resumen diario de FirstOne» (22:03 Madrid, aviso al móvil siempre): cuentas
    nuevas y quiénes, palabras, partidas, grupos, jugador más activo. Supabase gratis: ≈200 conexiones realtime, 500 MB, 50.000 MAU.
-5. ~~Aspecto «de diccionario»~~ hecho (16-nov): estilo clásico POR DEFECTO (`<html data-theme="clasico">`, colores y
+5. **Estilo blanco POR DEFECTO** (9-dic, decisión del dueño): `<html data-theme="blanco">`, fondo blanco, letra moderna (Space Grotesk),
+   verde del logo `#a6f000` como acento (botones verdes con texto negro, tarjeta destacada `.fo-feature` en verde, palabras clave
+   `.text-gradient` subrayadas con «rotulador» verde), reglas en `globals.css` bajo `[data-theme="blanco"]` (también convierten los
+   colores de papel puestos a mano). **Sin emojis en la interfaz**: iconografía propia en `src/components/icons.tsx` (`Icon`,
+   `IconTile`), también en insignias (`badges.ts`). El clásico y el moderno se siguen eligiendo en el panel. La sección de lectura no cambia.
+   Descartados por el dueño: logo burdeos, tarjetas de muchos colores, todo burdeos.
+   Antes: 5. ~~Aspecto «de diccionario»~~ hecho (16-nov): estilo clásico POR DEFECTO (`<html data-theme="clasico">`, colores y
    letras en `globals.css` bajo `[data-theme="clasico"]`), con botón 🎨 en la cabecera, la portada y los pies para
    cambiar al moderno (`src/components/theme-toggle.tsx`, se guarda en localStorage `fo-theme`). La sección de lectura
    (`.lx-root`) conserva sus letras para dislexia.

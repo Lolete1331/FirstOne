@@ -52,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f3ead8",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -62,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      data-theme="clasico"
+      data-theme="blanco"
       suppressHydrationWarning
       className={`${unbounded.variable} ${grotesk.variable} ${jetbrains.variable} h-full antialiased`}
     >

@@ -58,7 +58,7 @@ export default function CookiesPage() {
         en tu navegador, para que no la pierdas al recargar la página.
       </p>
       <p>
-        El botón 🎨 <b>«Pantalla a tu medida»</b> guarda también en tu navegador el estilo elegido (clásico o moderno) y tus ajustes de
+        El botón de ajustes <b>«Pantalla a tu medida»</b> guarda también en tu navegador el estilo elegido (blanco, clásico o moderno) y tus ajustes de
         lectura (tamaño y tipo de letra, contraste, movimiento…). Tampoco salen de tu dispositivo: no sabemos qué ajustes usa nadie.
       </p>
 

@@ -20,7 +20,7 @@ export function applyTheme(t: Theme) {
 }
 
 /**
- * Botón 🎨 que abre «Pantalla a tu medida»: estilo clásico/moderno, modos según la necesidad
+ * Botón de ajustes que abre «Pantalla a tu medida»: estilo blanco (por defecto), clásico o moderno, modos según la necesidad
  * (dislexia, baja visión…) y ajustes personalizados.
  */
 export function ThemeToggle({ variant = "chip" }: { variant?: "chip" | "link" }) {
@@ -82,7 +82,7 @@ const TOGGLES: [keyof A11ySettings, string, string][] = [
 ];
 
 function SettingsPanel({ onClose }: { onClose: () => void }) {
-  const [theme, setTheme] = useState<Theme>(() => (["moderno", "blanco"].includes(document.documentElement.dataset.theme ?? "") ? (document.documentElement.dataset.theme as Theme) : "clasico"));
+  const [theme, setTheme] = useState<Theme>(() => (["moderno", "clasico"].includes(document.documentElement.dataset.theme ?? "") ? (document.documentElement.dataset.theme as Theme) : "blanco"));
   const [s, setS] = useState<A11ySettings>(() => readA11y());
   const panel = useRef<HTMLDivElement>(null);
   const profile = profileOf(s);

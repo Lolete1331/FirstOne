@@ -1,5 +1,5 @@
 "use client";
-import { Icon } from "@/components/icons";
+import { Icon, IconTile } from "@/components/icons";
 import Link from "next/link";
 import { useState } from "react";
 import { useRpc } from "@/lib/hooks/use-rpc";
@@ -60,9 +60,9 @@ export function ProfileExtras({ username, isMe }: { username: string; isMe: bool
                 type="button"
                 title={`${b.name}: ${b.how}`}
                 onClick={() => setPicked(picked === b.id ? null : b.id)}
-                className={`w-full h-full flex flex-col items-center gap-1 rounded-xl p-2 text-center ${b.earned ? "bg-gold/10 border border-gold/40" : "bg-surface-2/50 opacity-40 grayscale"} ${picked === b.id ? "ring-2 ring-lime/60 opacity-100" : ""}`}
+                className={`w-full h-full flex flex-col items-center gap-1 rounded-xl p-2 text-center ${b.earned ? "bg-lime/10 border border-lime/40" : "bg-surface-2/50 opacity-45 grayscale"} ${picked === b.id ? "ring-2 ring-lime/60 opacity-100" : ""}`}
               >
-                <span className="text-2xl">{b.icon}</span>
+                <IconTile name={b.icon} size="sm" solid={b.earned} />
                 <span className="text-[10px] leading-tight">{b.name}</span>
               </button>
             </li>
@@ -71,7 +71,7 @@ export function ProfileExtras({ username, isMe }: { username: string; isMe: bool
         <p className="mt-2 text-sm text-muted min-h-5">
           {pickedBadge ? (
             <>
-              <b className="text-text">{pickedBadge.icon} {pickedBadge.name}:</b> {pickedBadge.how}. {pickedBadge.earned ? "¡Conseguida!" : "Aún no."}
+              <b className="text-text">{pickedBadge.name}:</b> {pickedBadge.how}. {pickedBadge.earned ? "¡Conseguida!" : "Aún no."}
             </>
           ) : (
             "Toca una insignia para ver cómo se consigue."

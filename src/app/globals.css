@@ -616,6 +616,17 @@ body {
   --pink: #6e1d27;
   --cyan: #1f3a52;
 }
+:root[data-theme="blanco"][data-contrast] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f0f0f0;
+  --line: rgb(0 0 0 / 0.6);
+  --text: #000;
+  --muted: #222;
+  --brand-ink: #2a4a00;
+  --gold: #7a5a00;
+}
+:root[data-theme="blanco"][data-contrast] :is(.text-muted, [class*="text-[#"]):not(.lx-root *) { color: #222 !important; }
 :root[data-contrast] .fo-backdrop {
   background: var(--bg) !important;
 }

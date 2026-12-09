@@ -31,7 +31,13 @@ export type IconName =
   | "buscar"
   | "jugar"
   | "pluma"
-  | "ajustes";
+  | "ajustes"
+  | "regla"
+  | "fuegos"
+  | "estrella"
+  | "rayo"
+  | "diana"
+  | "salvavidas";
 
 const P: Record<IconName, React.ReactNode> = {
   corona: <path d="M3 18 L4.5 7 L9 11.5 L12 5 L15 11.5 L19.5 7 L21 18 Z M3 21 H21" />,
@@ -182,6 +188,34 @@ const P: Record<IconName, React.ReactNode> = {
     <>
       <circle cx={10.5} cy={10.5} r={6.5} />
       <path d="M15.5 15.5 L21 21" />
+    </>
+  ),
+  regla: (
+    <>
+      <rect x={2} y={8} width={20} height={8} rx={1.8} />
+      <path d="M6 8 V11 M10 8 V12.5 M14 8 V11 M18 8 V12.5" />
+    </>
+  ),
+  fuegos: (
+    <>
+      <path d="M12 12 V3 M12 12 L5.6 5.6 M12 12 L18.4 5.6 M12 12 H3 M12 12 H21 M12 12 L5.6 18.4 M12 12 L18.4 18.4" strokeDasharray="2.5 2.5" />
+      <circle cx={12} cy={12} r={1.6} />
+    </>
+  ),
+  estrella: <path d="M12 2.8 L14.8 8.6 L21.2 9.4 L16.5 13.8 L17.7 20.2 L12 17.1 L6.3 20.2 L7.5 13.8 L2.8 9.4 L9.2 8.6 Z" />,
+  rayo: <path d="M13.5 2.5 L4.5 13.5 H11.5 L10.5 21.5 L19.5 10.5 H12.5 Z" />,
+  diana: (
+    <>
+      <circle cx={12} cy={12} r={9} />
+      <circle cx={12} cy={12} r={5} />
+      <circle cx={12} cy={12} r={1.3} />
+    </>
+  ),
+  salvavidas: (
+    <>
+      <circle cx={12} cy={12} r={9} />
+      <circle cx={12} cy={12} r={4} />
+      <path d="M5.6 5.6 L9.2 9.2 M18.4 5.6 L14.8 9.2 M5.6 18.4 L9.2 14.8 M18.4 18.4 L14.8 14.8" />
     </>
   ),
   ajustes: (
