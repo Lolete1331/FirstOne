@@ -105,7 +105,7 @@ devuelve 401, pide uno nuevo con `request_credential` explicando al usuario cóm
   (le quita la gracia). En móvil con sesión, la cabecera muestra solo el icono del logo.
 - Pantallas menos cargadas (9-dic): portada compacta (3 tarjetas finas, `PressBand compact` debajo), `/juegos` en 2 columnas en móvil,
   `/jugar` sin tarjeta de palabra oculta, feed de 5; `NextDay done` (cuenta atrás y racha solo al terminar). Barra inferior móvil
-  flotante en forma de pastilla (`bottom-nav.tsx`), con nombres.
+  flotante en forma de pastilla (`bottom-nav.tsx`), con nombres: 4 fijos (Jugar, Juegos, En vivo, Ranking) + «Más», que abre una ventana con perfil, Historial, Estadísticas, Grupos, Lectura y ¿Qué es? (publicado el 9-dic). Fotos en el feed en vivo (`20261209000021_feed_fotos.sql`): hechas en la rama, SIN publicar (el dueño dijo «todavía no»).
 - Fotos de perfil (9-dic): desde la galería en el perfil (`avatar-block.tsx`), recorte 256×256 WebP en el navegador
   (`src/lib/avatar/resize.ts`, quita EXIF), API `/api/avatar` (sube al bucket público `avatars` de Supabase Storage, 200 KB,
   `set_avatar`, máx. 10 cambios/día). Columnas `profiles.avatar_*` (protegidas por trigger). Denuncias: `report_avatar`
