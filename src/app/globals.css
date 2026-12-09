@@ -456,6 +456,59 @@ body {
   color: #2b2622;
 }
 
+/* ───────────── Estilo «blanco» (limpio: fondo blanco, mucho aire, letra moderna, verde del logo) ─────────────
+   Se activa con <html data-theme="blanco">. Además de los nombres de colores, convierte los colores de
+   papel que algunas pantallas llevan puestos a mano, para que no quede ninguna con el estilo antiguo. */
+[data-theme="blanco"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --line: rgb(17 17 20 / 0.09);
+  --text: #111114;
+  --muted: #6b6b76;
+  --lime: #111114;     /* botones principales: negro */
+  --pink: #e11d48;
+  --cyan: #0284c7;
+  --violet: #7c3aed;
+  --gold: #d9a514;     /* medallas: dorado */
+  --danger: #dc2626;
+  color-scheme: light;
+}
+[data-theme="blanco"] .fo-backdrop { background: #fff; }
+[data-theme="blanco"] .fo-backdrop::after { display: none; }
+[data-theme="blanco"] :is(.font-display, h1, h2, h3, [class*="font-[family-name:'Cormorant"], [class*="font-[family-name:'EB_Garamond"]):not(.lx-root *) {
+  font-family: var(--font-grotesk), system-ui, sans-serif !important;
+  font-style: normal !important;
+  letter-spacing: -0.025em !important;
+}
+[data-theme="blanco"] :is(.font-display, h1, h2):not(.lx-root *) { font-weight: 700 !important; }
+[data-theme="blanco"] .font-mono { font-variant-numeric: tabular-nums; }
+[data-theme="blanco"] .text-gradient {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: #5f9e00;
+}
+[data-theme="blanco"] .glow-lime { box-shadow: 0 6px 20px rgb(17 17 20 / 0.18); }
+[data-theme="blanco"] .card,
+[data-theme="blanco"] :is([class*="bg-[#f7f0e1]"], [class*="bg-[#fbf6ea]"], [class*="bg-[#fbf5e6]"]):not(.lx-root *) {
+  background: #fff !important;
+  border: 1px solid #ececef !important;
+  box-shadow: 0 1px 2px rgb(17 17 20 / 0.04), 0 8px 28px rgb(17 17 20 / 0.06) !important;
+  backdrop-filter: none;
+  color: #111114;
+}
+[data-theme="blanco"] :is([class*="border-[#d9c9a3]"], [class*="border-[#e2d6bb]"], [class*="border-[#d6ccb6]"], [class*="border-[#8a7a5c]"]):not(.lx-root *) { border-color: #e4e4e8 !important; }
+[data-theme="blanco"] :is([class*="text-[#8a7a5c]"], [class*="text-[#6b6256]"], [class*="text-[#4a4239]"], [class*="text-[#4a4a4a]"]):not(.lx-root *) { color: #6b6b76 !important; }
+[data-theme="blanco"] [class*="text-[#2b2622]"]:not(.lx-root *) { color: #111114 !important; }
+[data-theme="blanco"] [class*="bg-[#2b2622]"]:not(.lx-root *) { background-color: #111114 !important; }
+[data-theme="blanco"] :is([class*="text-[#8a6d22]"]):not(.lx-root *) { color: #5f9e00 !important; }
+[data-theme="blanco"] [class*="bg-[#b08a2e]"]:not(.lx-root *) { background-color: #5f9e00 !important; border-color: #5f9e00 !important; }
+[data-theme="blanco"] [class*="border-[#b08a2e]"]:not(.lx-root *) { border-color: #5f9e00 !important; }
+[data-theme="blanco"] [class*="bg-white/"]:not(.lx-root *) { background-color: #fafafa !important; }
+[data-theme="blanco"] [class*="shadow-2xl"]:not(.lx-root *) { box-shadow: 0 1px 2px rgb(17 17 20 / 0.04), 0 12px 36px rgb(17 17 20 / 0.07) !important; }
+[data-theme="blanco"] ::selection { background: #d9ff6e; color: #111114; }
+
 /* ───────────── «Pantalla a tu medida» (src/lib/a11y.ts) ─────────────
    Atributos en <html>. La sección de lectura (.lx-root) tiene sus propios ajustes y no se toca. */
 :root[data-font="legible"] body,

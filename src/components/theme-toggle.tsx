@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { applyA11y, PROFILES, profileOf, readA11y, STANDARD, type A11ySettings, type FontChoice } from "@/lib/a11y";
 
-export type Theme = "clasico" | "moderno";
+export type Theme = "clasico" | "moderno" | "blanco";
 export const THEME_KEY = "fo-theme";
-const THEME_COLOR: Record<Theme, string> = { clasico: "#f3ead8", moderno: "#07060b" };
+const THEME_COLOR: Record<Theme, string> = { clasico: "#f3ead8", moderno: "#07060b", blanco: "#ffffff" };
 
 /** Aplica el estilo elegido (se guarda en este navegador). */
 export function applyTheme(t: Theme) {
@@ -81,7 +81,7 @@ const TOGGLES: [keyof A11ySettings, string, string][] = [
 ];
 
 function SettingsPanel({ onClose }: { onClose: () => void }) {
-  const [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme === "moderno" ? "moderno" : "clasico"));
+  const [theme, setTheme] = useState<Theme>(() => (["moderno", "blanco"].includes(document.documentElement.dataset.theme ?? "") ? (document.documentElement.dataset.theme as Theme) : "clasico"));
   const [s, setS] = useState<A11ySettings>(() => readA11y());
   const panel = useRef<HTMLDivElement>(null);
   const profile = profileOf(s);
@@ -134,7 +134,10 @@ function SettingsPanel({ onClose }: { onClose: () => void }) {
         </div>
 
         <h3 className="mt-5 text-xs font-bold uppercase tracking-widest text-muted">Estilo</h3>
-        <div className="mt-2 grid grid-cols-2 gap-2">
+        <div className="mt-2 grid grid-cols-3 gap-2">
+          <button className={chip(theme === "blanco")} aria-pressed={theme === "blanco"} onClick={() => pickTheme("blanco")}>
+            ⚪ Blanco <span className="block text-xs font-normal text-muted">Limpio y claro</span>
+          </button>
           <button className={chip(theme === "clasico")} aria-pressed={theme === "clasico"} onClick={() => pickTheme("clasico")}>
             📜 Clásico <span className="block text-xs font-normal text-muted">Papel y tinta</span>
           </button>
