@@ -106,6 +106,11 @@ devuelve 401, pide uno nuevo con `request_credential` explicando al usuario cóm
 - Pantallas menos cargadas (9-dic): portada compacta (3 tarjetas finas, `PressBand compact` debajo), `/juegos` en 2 columnas en móvil,
   `/jugar` sin tarjeta de palabra oculta, feed de 5; `NextDay done` (cuenta atrás y racha solo al terminar). Barra inferior móvil
   flotante en forma de pastilla (`bottom-nav.tsx`), con nombres.
+- Fotos de perfil (9-dic): desde la galería en el perfil (`avatar-block.tsx`), recorte 256×256 WebP en el navegador
+  (`src/lib/avatar/resize.ts`, quita EXIF), API `/api/avatar` (sube al bucket público `avatars` de Supabase Storage, 200 KB,
+  `set_avatar`, máx. 10 cambios/día). Columnas `profiles.avatar_*` (protegidas por trigger). Denuncias: `report_avatar`
+  (3 distintas la ocultan, `avatar_reports`); el admin revisa en /admin «Fotos denunciadas» (`admin_moderate_avatar`,
+  `/api/avatar/moderate`). Componente `Avatar` en cabecera y perfil.
 - `/diploma/[palabra]/[año]` diploma imprimible (A4 apaisado, estilo clásico) para el dueño de una palabra;
   el botón solo lo ve el dueño (resultado de la medalla e historial). Nombre opcional, no se guarda.
 
