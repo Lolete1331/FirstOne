@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import "@fontsource/cormorant-garamond/latin-700.css";
@@ -24,7 +25,9 @@ export default function Portada() {
       <div className="fo-backdrop" aria-hidden />
       <GroupInviteBanner />
       <WordChallengersBanner />
-      <NovedadesDialog />
+      <Suspense>
+        <NovedadesDialog />
+      </Suspense>
       <main className="flex-1 w-full max-w-2xl mx-auto px-4 py-10 sm:py-16 flex flex-col">
         <div className="flex justify-end -mt-4 mb-2">
           <ThemeToggle />
