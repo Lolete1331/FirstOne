@@ -103,6 +103,9 @@ devuelve 401, pide uno nuevo con `request_credential` explicando al usuario cóm
   han intentado quitarte tus palabras» (`WordChallengersBanner`, `my_word_challengers` / `mark_word_challengers_seen`, tabla
   `word_alerts_seen`; última visita = al cerrar el aviso, máximo 30 días). Decisión del dueño: NO sugerir palabras libres
   (le quita la gracia). En móvil con sesión, la cabecera muestra solo el icono del logo.
+- Pantallas menos cargadas (9-dic): portada compacta (3 tarjetas finas, `PressBand compact` debajo), `/juegos` en 2 columnas en móvil,
+  `/jugar` sin tarjeta de palabra oculta, feed de 5; `NextDay done` (cuenta atrás y racha solo al terminar). Barra inferior móvil
+  flotante en forma de pastilla (`bottom-nav.tsx`), con nombres.
 - `/diploma/[palabra]/[año]` diploma imprimible (A4 apaisado, estilo clásico) para el dueño de una palabra;
   el botón solo lo ve el dueño (resultado de la medalla e historial). Nombre opcional, no se guarda.
 
