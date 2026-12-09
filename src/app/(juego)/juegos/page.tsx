@@ -13,13 +13,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/juegos" },
 };
 
-const OTHER = "vino";
+const OTHER = "papel";
 const GAMES = [
   {
     href: "/palabra-oculta",
     icon: "🔎",
     ill: "oculta" as IllustrationName,
-    tone: "vino" as CardTone,
+    tone: "burdeos" as CardTone,
     title: "La palabra oculta",
     text: "Una palabra escondida y seis intentos para encontrarla. ¿Serás de los primeros del día?",
   },

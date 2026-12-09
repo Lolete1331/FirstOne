@@ -40,14 +40,14 @@ export default function Portada() {
         <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
           <Link
             href="/jugar"
-            className={`group col-span-2 relative overflow-hidden rounded-[1.75rem] px-6 py-6 sm:px-8 sm:py-8 flex items-center gap-4 shadow-[0_10px_30px_rgba(43,38,34,0.25)] hover:-translate-y-1 transition-transform ${CARD_TONES.vino}`}
+            className={`group col-span-2 relative overflow-hidden rounded-[1.75rem] px-6 py-6 sm:px-8 sm:py-8 flex items-center gap-4 shadow-[0_10px_30px_rgba(43,38,34,0.25)] hover:-translate-y-1 transition-transform ${CARD_TONES.burdeos}`}
           >
             <span className="flex-1 min-w-0">
               <span className="block text-[11px] uppercase tracking-[0.25em] opacity-80">El juego</span>
               <span className="mt-1 block font-[family-name:'Cormorant_Garamond'] font-bold text-3xl sm:text-5xl leading-[0.95]">
                 Adueñarte de palabras
               </span>
-              <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#d9b04f] text-[#4e1620] font-bold px-5 py-2 text-sm group-hover:gap-3 transition-all">
+              <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#f7f0e1] text-[#8c2f39] font-bold px-5 py-2 text-sm group-hover:gap-3 transition-all">
                 Jugar →
               </span>
             </span>
@@ -56,7 +56,7 @@ export default function Portada() {
 
           <Link
             href="/juegos"
-            className={`group relative overflow-hidden rounded-[1.75rem] p-5 sm:p-7 flex flex-col shadow-[0_10px_30px_rgba(43,38,34,0.2)] hover:-translate-y-1 transition-transform ${CARD_TONES.vino}`}
+            className={`group relative overflow-hidden rounded-[1.75rem] p-5 sm:p-7 flex flex-col shadow-[0_10px_30px_rgba(43,38,34,0.2)] hover:-translate-y-1 transition-transform ${CARD_TONES.papel}`}
           >
             <Illustration name="juegos" className="size-20 sm:size-28 group-hover:scale-105 transition-transform" />
             <span className="mt-3 block font-[family-name:'Cormorant_Garamond'] font-bold text-2xl sm:text-4xl leading-[0.95]">Juegos de palabras</span>
@@ -65,7 +65,7 @@ export default function Portada() {
 
           <Link
             href="/lectura"
-            className={`group relative overflow-hidden rounded-[1.75rem] p-5 sm:p-7 flex flex-col shadow-[0_10px_30px_rgba(43,38,34,0.2)] hover:-translate-y-1 transition-transform ${CARD_TONES.vino}`}
+            className={`group relative overflow-hidden rounded-[1.75rem] p-5 sm:p-7 flex flex-col shadow-[0_10px_30px_rgba(43,38,34,0.2)] hover:-translate-y-1 transition-transform ${CARD_TONES.papel}`}
           >
             <Illustration name="lectura" className="size-20 sm:size-28 group-hover:scale-105 transition-transform" />
             <span className="mt-3 block font-[family-name:'Cormorant_Garamond'] font-bold text-2xl sm:text-4xl leading-[0.95]">Leer y escribir mejor</span>

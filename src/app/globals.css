@@ -391,19 +391,19 @@ body {
 /* ───────────── Estilo «de diccionario» (papel, tinta y dorado) ─────────────
    Se activa con <html data-theme="clasico">. Mismos nombres de colores: toda la web cambia a la vez. */
 [data-theme="clasico"] {
-  --bg: #4e1620;       /* burdeos oscuro (tapa de diccionario) */
-  --surface: #64202b;
-  --surface-2: #74293a;
-  --line: rgb(217 176 79 / 0.38);  /* filetes dorados */
-  --text: #f6ead2;     /* crema */
-  --muted: #d8bfa0;
-  --lime: #d9b04f;     /* botones principales: dorado (con texto burdeos) */
-  --pink: #f0b8a8;
-  --cyan: #9fc3dd;
-  --violet: #c9b6e8;
-  --gold: #e2bd5c;
-  --danger: #ff9b8f;
-  color-scheme: dark;
+  --bg: #f3ead8;
+  --surface: #fbf6ea;
+  --surface-2: #efe4cc;
+  --line: rgb(43 38 34 / 0.14);
+  --text: #2b2622;
+  --muted: #6b6256;
+  --lime: #8c2f39;     /* botones principales y detalles: burdeos */
+  --pink: #8c2f39;     /* burdeos */
+  --cyan: #3e5c76;     /* azul tinta */
+  --violet: #5a4a7a;
+  --gold: #b08a2e;     /* dorado del diploma */
+  --danger: #a3312f;
+  color-scheme: light;
 }
 [data-theme="clasico"] body {
   font-family: "EB Garamond", Georgia, serif;
@@ -428,8 +428,8 @@ body {
 }
 [data-theme="clasico"] .fo-backdrop {
   background:
-    radial-gradient(70rem 40rem at 50% -10%, rgb(140 47 57 / 0.55), transparent 60%),
-    radial-gradient(60rem 40rem at 50% 120%, rgb(217 176 79 / 0.10), transparent 60%),
+    radial-gradient(70rem 40rem at 50% -10%, rgb(255 255 255 / 0.55), transparent 60%),
+    radial-gradient(60rem 40rem at 50% 120%, rgb(176 138 46 / 0.10), transparent 60%),
     var(--bg);
 }
 [data-theme="clasico"] .fo-backdrop::after {
@@ -440,20 +440,20 @@ body {
   background: none;
   -webkit-background-clip: initial;
   background-clip: initial;
-  color: #e2bd5c;
+  color: #8c2f39;
 }
 [data-theme="clasico"] .glow-lime {
-  box-shadow: 0 2px 0 rgb(0 0 0 / 0.3), 0 0 24px rgb(217 176 79 / 0.25);
+  box-shadow: 0 2px 0 rgb(90 24 32 / 0.35), 0 8px 20px rgb(140 47 57 / 0.18);
 }
 [data-theme="clasico"] .card {
   background: var(--surface);
-  border: 1.5px solid rgb(217 176 79 / 0.7);
-  box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px rgb(217 176 79 / 0.3), 0 10px 30px rgb(0 0 0 / 0.25);
+  border: 1px solid #d9c9a3;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 8px 24px rgb(43 38 34 / 0.06);
   backdrop-filter: none;
 }
 [data-theme="clasico"] ::selection {
-  background: #d9b04f;
-  color: #4e1620;
+  background: #e8d6a6;
+  color: #2b2622;
 }
 
 /* ───────────── «Pantalla a tu medida» (src/lib/a11y.ts) ─────────────
