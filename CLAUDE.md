@@ -110,7 +110,7 @@ devuelve 401, pide uno nuevo con `request_credential` explicando al usuario cóm
   (`src/lib/avatar/resize.ts`, quita EXIF), API `/api/avatar` (sube al bucket público `avatars` de Supabase Storage, 200 KB,
   `set_avatar`, máx. 10 cambios/día). Columnas `profiles.avatar_*` (protegidas por trigger). Denuncias: `report_avatar`
   (3 distintas la ocultan, `avatar_reports`); el admin revisa en /admin «Fotos denunciadas» (`admin_moderate_avatar`,
-  `/api/avatar/moderate`). Componente `Avatar` en cabecera y perfil.
+  `/api/avatar/moderate`). Componente `Avatar` en cabecera, perfil y ranking (`top_users` devuelve `avatar`).
 - Aviso de novedades (9-dic): `src/components/novedades/novedades.tsx` (ventana en portada y `(juego)`, sale una vez en cada una de las 3 primeras
   entradas de cada dispositivo: contador en localStorage `fo-novedades-2026-12`, sessionStorage `fo-novedades-visto`; «Poner mi foto» lo apaga; se apaga sola tras el 16-dic-2026). Para otro aviso: cambiar `KEY`, `UNTIL` y textos.
 - `/diploma/[palabra]/[año]` diploma imprimible (A4 apaisado, estilo clásico) para el dueño de una palabra;
