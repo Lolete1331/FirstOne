@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { countryFlag } from "@/lib/countries";
+import { useNow } from "@/lib/hooks/use-now";
 import { foldWord, MAX_ATTEMPTS, msToNextDay, shareText, type Mark } from "@/lib/oculta/game";
 import type { GuessResponse, OcultaState, Row } from "@/lib/oculta/types";
 import { emptyLocal, readLocal, writeLocal, type Local } from "@/lib/oculta/local";
@@ -442,27 +443,16 @@ function CreateAccount({ solved, today, day }: { solved: boolean; today: boolean
 }
 
 function NextWord({ className = "mt-4 text-sm text-[#6b6256]" }: { className?: string }) {
-  const [ms, setMs] = useState<number | null>(null);
-  const [at, setAt] = useState<string | null>(null);
-  useEffect(() => {
-    const tick = () => {
-      setMs(msToNextDay());
-      setAt(changeTimeLocal());
-    };
-    const first = setTimeout(tick, 0);
-    const t = setInterval(tick, 1000);
-    return () => {
-      clearTimeout(first);
-      clearInterval(t);
-    };
-  }, []);
+  const now = useNow();
+  const ms = now ? msToNextDay() : null;
+  const at = now ? changeTimeLocal() : null;
   if (ms === null) return null;
   const s = Math.floor(ms / 1000);
   const pad = (n: number) => String(n).padStart(2, "0");
   return (
     <p className={className}>
       Nueva palabra cada día a las {at} (tu hora) · próxima en{" "}
-      <span className="font-mono">{pad(Math.floor(s / 3600))}:{pad(Math.floor((s % 3600) / 60))}:{pad(s % 60)}</span>
+      <span className="font-mono tabular-nums">{pad(Math.floor(s / 3600))}:{pad(Math.floor((s % 3600) / 60))}:{pad(s % 60)}</span>
     </p>
   );
 }

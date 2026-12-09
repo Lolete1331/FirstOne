@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useNow } from "@/lib/hooks/use-now";
 import { msToNextDay } from "@/lib/oculta/game";
 import { StreakNote } from "@/components/racha/streak";
 
@@ -14,21 +14,11 @@ export function NextDay({
   /** Solo al terminar se enseña la racha y la cuenta atrás (mientras se juega, menos cosas en pantalla). */
   done?: boolean;
 }) {
-  const [ms, setMs] = useState<number | null>(null);
-  const [at, setAt] = useState<string | null>(null);
-  useEffect(() => {
-    const tick = () => {
-      setMs(msToNextDay());
-      const d = new Date();
-      setAt(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1)).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" }));
-    };
-    const first = setTimeout(tick, 0);
-    const t = setInterval(tick, 1000);
-    return () => {
-      clearTimeout(first);
-      clearInterval(t);
-    };
-  }, []);
+  const now = useNow();
+  const ms = now ? msToNextDay() : null;
+  const at = now
+    ? new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1)).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" })
+    : null;
   if (ms === null || !done) return null;
   const s = Math.floor(ms / 1000);
   const pad = (n: number) => String(n).padStart(2, "0");
@@ -37,7 +27,7 @@ export function NextDay({
     <StreakNote />
     <p className={className}>
       {label} cada día a las {at} (tu hora) · próximo en{" "}
-      <span className="font-mono">{pad(Math.floor(s / 3600))}:{pad(Math.floor((s % 3600) / 60))}:{pad(s % 60)}</span>
+      <span className="font-mono tabular-nums">{pad(Math.floor(s / 3600))}:{pad(Math.floor((s % 3600) / 60))}:{pad(s % 60)}</span>
     </p>
     </>
   );

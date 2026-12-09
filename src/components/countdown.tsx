@@ -1,21 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useNow } from "@/lib/hooks/use-now";
 import { AnimatePresence, motion } from "motion/react";
 import { countdownParts, currentGameYear, nextResetAt, yearProgress } from "@/lib/time/year";
-
-/** Reloj que se actualiza cada segundo. null en el servidor (evita desajustes de hidratación). */
-function useNow(intervalMs = 1000) {
-  const [now, setNow] = useState<Date | null>(null);
-  useEffect(() => {
-    const first = setTimeout(() => setNow(new Date()), 0);
-    const t = setInterval(() => setNow(new Date()), intervalMs);
-    return () => {
-      clearTimeout(first);
-      clearInterval(t);
-    };
-  }, [intervalMs]);
-  return now;
-}
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -38,14 +24,14 @@ export function CountdownChip() {
 function Digit({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <div className="relative h-[1.15em] overflow-hidden font-mono font-bold tabular-nums">
+      <div className="relative h-[1.15em] min-w-[2ch] text-center overflow-hidden font-mono font-bold tabular-nums">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={value}
-            initial={{ y: "-100%", opacity: 0 }}
+            initial={{ y: "-40%", opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: "100%", opacity: 0 }}
-            transition={{ type: "spring", stiffness: 300, damping: 26 }}
+            exit={{ y: "40%", opacity: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
             className="block"
           >
             {value}
