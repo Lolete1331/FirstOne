@@ -84,7 +84,7 @@ export function ProfileView({ username }: { username: string }) {
 
       <div className="mt-8 flex items-center justify-between gap-3">
         <h2 className="font-display font-bold text-xl">Sus palabras</h2>
-        <Tabs value={filter} onChange={setFilter} options={[["all", "Todas"], ["medals", "Solo 🥇"]]} />
+        <Tabs value={filter} onChange={setFilter} options={[["all", "Todas"], ["medals", "Solo medallas"]]} />
       </div>
 
       {claims.loading && !claims.data ? (

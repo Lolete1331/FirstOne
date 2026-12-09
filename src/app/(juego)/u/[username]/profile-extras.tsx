@@ -1,4 +1,5 @@
 "use client";
+import { Icon } from "@/components/icons";
 import Link from "next/link";
 import { useState } from "react";
 import { useRpc } from "@/lib/hooks/use-rpc";
@@ -24,7 +25,7 @@ export function ProfileExtras({ username, isMe }: { username: string; isMe: bool
       <section className="card p-5">
         <h2 className="text-xs uppercase tracking-[0.2em] text-muted">Racha</h2>
         <p className="mt-2 font-display font-black text-4xl">
-          🔥 {s?.current ?? 0} <span className="text-lg font-bold">{s?.current === 1 ? "día seguido" : "días seguidos"}</span>
+          <Icon name="racha" className="inline size-9 -mt-2 text-[#f26b1d]" /> {s?.current ?? 0} <span className="text-lg font-bold">{s?.current === 1 ? "día seguido" : "días seguidos"}</span>
         </p>
         <p className="mt-1 text-sm text-muted">
           Mejor racha: <b className="text-text">{s?.best ?? 0}</b> · {s?.days ?? 0} {s?.days === 1 ? "día" : "días"} jugando
@@ -39,7 +40,7 @@ export function ProfileExtras({ username, isMe }: { username: string; isMe: bool
         )}
         {isMe && (
           <Link href="/grupos" className="mt-4 inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-bold hover:border-lime/60">
-            👥 Mis grupos
+            <Icon name="grupos" className="inline size-4 -mt-0.5" /> Mis grupos
           </Link>
         )}
       </section>

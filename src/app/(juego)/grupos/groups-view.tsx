@@ -21,13 +21,13 @@ export function GroupsView() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <PageTitle kicker="Compite con los tuyos" title="Grupos" accent="👥">
+      <PageTitle icon="grupos" kicker="Compite con los tuyos" title="Grupos">
         Crea un grupo para tu clase, tus amigos o tu familia, o busca uno y pide entrar. Cada grupo tiene su propia clasificación,
         y los grupos compiten entre sí.
       </PageTitle>
 
       <div className="mt-6 overflow-x-auto">
-        <Tabs value={section} onChange={setSection} options={[["mine", "Mis grupos"], ["search", "🔎 Buscar"], ["ranking", "🏆 Mejores grupos"]]} />
+        <Tabs value={section} onChange={setSection} options={[["mine", "Mis grupos"], ["search", "Buscar"], ["ranking", "Mejores grupos"]]} />
       </div>
 
       {section === "search" ? (

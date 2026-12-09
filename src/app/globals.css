@@ -388,6 +388,11 @@ body {
 @keyframes oculta-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 .oculta-shake { animation: oculta-shake 0.4s; }
 
+/* ── Iconografía propia: baldosas de icono (todas las paletas) ── */
+.fo-tile { background: color-mix(in srgb, var(--lime) 16%, transparent); color: var(--text); }
+.fo-tile-solid { background: var(--lime); color: var(--bg); }
+.fo-nav-on { color: var(--lime); }
+
 /* ───────────── Estilo «de diccionario» (papel, tinta y dorado) ─────────────
    Se activa con <html data-theme="clasico">. Mismos nombres de colores: toda la web cambia a la vez. */
 [data-theme="clasico"] {
@@ -466,7 +471,8 @@ body {
   --line: rgb(17 17 20 / 0.09);
   --text: #111114;
   --muted: #6b6b76;
-  --lime: #111114;     /* botones principales: negro */
+  --lime: #a6f000;     /* verde de la marca (el del logo) */
+  --brand-ink: #3d6b00; /* verde oscuro para texto sobre blanco */
   --pink: #e11d48;
   --cyan: #0284c7;
   --violet: #7c3aed;
@@ -483,13 +489,38 @@ body {
 }
 [data-theme="blanco"] :is(.font-display, h1, h2):not(.lx-root *) { font-weight: 700 !important; }
 [data-theme="blanco"] .font-mono { font-variant-numeric: tabular-nums; }
-[data-theme="blanco"] .text-gradient {
-  background: none;
-  -webkit-background-clip: initial;
-  background-clip: initial;
-  color: #5f9e00;
+[data-theme="blanco"] .text-lime,
+[data-theme="blanco"] .hover\:text-lime:hover { color: var(--brand-ink); }
+/* Sobre el verde, texto negro (como en el logo) */
+[data-theme="blanco"] .bg-lime,
+[data-theme="blanco"] .bg-lime.text-bg,
+[data-theme="blanco"] .bg-lime + .text-bg,
+[data-theme="blanco"] .text-bg:has(> .bg-lime) { color: #111114; }
+[data-theme="blanco"] .fo-tile { background: #effcd2; color: var(--brand-ink); }
+[data-theme="blanco"] .fo-tile-solid { background: var(--lime); color: #111114; }
+[data-theme="blanco"] .fo-nav-on { color: #111114; }
+[data-theme="blanco"] .fo-nav-pill { background: var(--lime) !important; box-shadow: none !important; }
+/* Tarjeta destacada: verde de la marca */
+:root[data-theme="blanco"] .fo-feature.fo-feature {
+  background: linear-gradient(135deg, #c4ff3a, #a6f000) !important;
+  border-color: transparent !important;
+  color: #111114 !important;
+  box-shadow: 0 10px 30px rgb(110 170 0 / 0.28) !important;
 }
-[data-theme="blanco"] .glow-lime { box-shadow: 0 6px 20px rgb(17 17 20 / 0.18); }
+:root[data-theme="blanco"] .fo-feature.fo-feature :is(.text-muted, [class*="text-[#"]) { color: #2f4a00 !important; }
+:root[data-theme="blanco"] .fo-feature.fo-feature .fo-tile-solid { background: #111114; color: var(--lime); }
+/* Palabras clave subrayadas como con rotulador verde */
+[data-theme="blanco"] .text-gradient {
+  color: inherit !important;
+  background: linear-gradient(transparent 55%, #c9f65c 55%, #c9f65c 90%, transparent 90%) !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.08em;
+}
+[data-theme="blanco"] .glow-lime { box-shadow: 0 8px 24px rgb(110 170 0 / 0.35); }
+[data-theme="blanco"] .text-gold { color: #b8860b; }
 [data-theme="blanco"] .card,
 [data-theme="blanco"] :is([class*="bg-[#f7f0e1]"], [class*="bg-[#fbf6ea]"], [class*="bg-[#fbf5e6]"]):not(.lx-root *) {
   background: #fff !important;
@@ -502,12 +533,13 @@ body {
 [data-theme="blanco"] :is([class*="text-[#8a7a5c]"], [class*="text-[#6b6256]"], [class*="text-[#4a4239]"], [class*="text-[#4a4a4a]"]):not(.lx-root *) { color: #6b6b76 !important; }
 [data-theme="blanco"] [class*="text-[#2b2622]"]:not(.lx-root *) { color: #111114 !important; }
 [data-theme="blanco"] [class*="bg-[#2b2622]"]:not(.lx-root *) { background-color: #111114 !important; }
-[data-theme="blanco"] :is([class*="text-[#8a6d22]"]):not(.lx-root *) { color: #5f9e00 !important; }
-[data-theme="blanco"] [class*="bg-[#b08a2e]"]:not(.lx-root *) { background-color: #5f9e00 !important; border-color: #5f9e00 !important; }
-[data-theme="blanco"] [class*="border-[#b08a2e]"]:not(.lx-root *) { border-color: #5f9e00 !important; }
+[data-theme="blanco"] :is([class*="text-[#8a6d22]"]):not(.lx-root *) { color: var(--brand-ink) !important; }
+[data-theme="blanco"] [class*="bg-[#b08a2e]"]:not(.lx-root *) { background-color: var(--lime) !important; border-color: var(--lime) !important; color: #111114 !important; }
+[data-theme="blanco"] [class*="border-[#b08a2e]"]:not(.lx-root *) { border-color: var(--lime) !important; }
 [data-theme="blanco"] [class*="bg-white/"]:not(.lx-root *) { background-color: #fafafa !important; }
 [data-theme="blanco"] [class*="shadow-2xl"]:not(.lx-root *) { box-shadow: 0 1px 2px rgb(17 17 20 / 0.04), 0 12px 36px rgb(17 17 20 / 0.07) !important; }
 [data-theme="blanco"] ::selection { background: #d9ff6e; color: #111114; }
+[data-theme="blanco"] .fo-backdrop { background: radial-gradient(50rem 26rem at 50% -8%, rgb(198 255 61 / 0.18), transparent 70%), #fff; }
 
 /* ───────────── «Pantalla a tu medida» (src/lib/a11y.ts) ─────────────
    Atributos en <html>. La sección de lectura (.lx-root) tiene sus propios ajustes y no se toca. */

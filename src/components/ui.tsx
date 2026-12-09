@@ -2,15 +2,34 @@
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { useRpc } from "@/lib/hooks/use-rpc";
+import { IconTile, type IconName } from "./icons";
 
-export function PageTitle({ kicker, title, accent, children }: { kicker?: string; title: string; accent?: string; children?: ReactNode }) {
+export function PageTitle({
+  kicker,
+  title,
+  accent,
+  icon,
+  children,
+}: {
+  kicker?: string;
+  title: string;
+  accent?: string;
+  /** Icono propio de la sección. */
+  icon?: IconName;
+  children?: ReactNode;
+}) {
   return (
     <div className="pt-8">
-      {kicker && <p className="text-xs uppercase tracking-[0.2em] text-muted">{kicker}</p>}
-      <h1 className="mt-2 font-display font-black text-4xl sm:text-5xl tracking-tight">
-        {title} {accent && <span className="text-gradient">{accent}</span>}
-      </h1>
-      {children && <div className="mt-2 text-muted">{children}</div>}
+      <div className="flex items-center gap-3">
+        {icon && <IconTile name={icon} size="lg" solid />}
+        <div className="min-w-0">
+          {kicker && <p className="text-xs uppercase tracking-[0.2em] text-muted">{kicker}</p>}
+          <h1 className="mt-0.5 font-display font-black text-4xl sm:text-5xl tracking-tight">
+            {title} {accent && <span className="text-gradient">{accent}</span>}
+          </h1>
+        </div>
+      </div>
+      {children && <div className="mt-3 text-muted">{children}</div>}
     </div>
   );
 }

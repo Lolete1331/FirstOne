@@ -57,7 +57,7 @@ export function StatsView() {
 
   return (
     <div>
-      <PageTitle kicker={`Temporada ${year}`} title="Estadísticas">
+      <PageTitle icon="estadisticas" kicker={`Temporada ${year}`} title="Estadísticas">
         <div className="mt-3">
           <YearSelect value={year} onChange={setYear} />
         </div>
@@ -125,7 +125,7 @@ export function StatsView() {
 
           {s.most_wanted && s.most_wanted.claim_count > 1 && (
             <div className="card p-5 md:col-span-2">
-              <p className="text-xs uppercase tracking-[0.2em] text-pink">🔥 La más disputada</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-pink">La más disputada</p>
               <p className="mt-2 flex flex-wrap items-baseline gap-3">
                 <Link href={`/history?word=${encodeURIComponent(s.most_wanted.word)}`} className="font-display font-black text-3xl hover:text-lime">
                   {s.most_wanted.word}

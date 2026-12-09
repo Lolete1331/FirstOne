@@ -22,7 +22,7 @@ export default function Home() {
         </h1>
         <p className="hidden sm:block mt-4 text-muted max-w-xl mx-auto">
           95.000 palabras del español. Si eres la primera persona del mundo en escribir una este año, es tuya y te
-          llevas la medalla 🥇. El 1 de enero todo vuelve a empezar.
+          llevas la medalla. El 1 de enero todo vuelve a empezar.
         </p>
       </section>
 
@@ -31,7 +31,7 @@ export default function Home() {
       </section>
 
       <p className="sm:hidden mt-6 text-center text-sm text-muted">
-        Si eres la primera persona del mundo en escribirla este año, es tuya 🥇. El 1 de enero todo vuelve a empezar.
+        Si eres la primera persona del mundo en escribirla este año, es tuya. El 1 de enero todo vuelve a empezar.
       </p>
 
       <section className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-[1fr_1.2fr] [&>*]:min-w-0">

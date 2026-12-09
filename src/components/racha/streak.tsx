@@ -1,4 +1,5 @@
 "use client";
+import { Icon } from "@/components/icons";
 import Link from "next/link";
 import { useAuth } from "@/components/auth-provider";
 import { useMyStreak } from "@/lib/hooks/use-my-streak";
@@ -20,7 +21,7 @@ export function StreakChip() {
         s.today ? "border-gold/50 text-gold" : "border-line text-muted animate-pulse"
       }`}
     >
-      <span aria-hidden className={s.today ? "" : "grayscale"}>🔥</span>
+      <Icon name="racha" className={`size-4 ${s.today ? "text-[#f26b1d]" : "text-muted"}`} />
       {s.current}
     </span>
   );
@@ -34,14 +35,14 @@ export function StreakNote({ className = "mt-2 text-sm text-[#6b6256]" }: { clas
   if (!profile)
     return (
       <p className={className}>
-        🔥 <Link href="/login" className="underline">Crea una cuenta</Link> y lleva tu racha de días seguidos jugando.
+        <Icon name="racha" className="inline size-4 -mt-0.5 text-[#f26b1d]" /> <Link href="/login" className="underline">Crea una cuenta</Link> y lleva tu racha de días seguidos jugando.
       </p>
     );
   if (!s) return null;
   const n = Math.max(s.current, 1);
   return (
     <p className={className}>
-      🔥 <b>Llevas {dias(n)} seguidos.</b>{" "}
+      <Icon name="racha" className="inline size-4 -mt-0.5 text-[#f26b1d]" /> <b>Llevas {dias(n)} seguidos.</b>{" "}
       {n >= s.best && n > 1 ? "¡Es tu mejor racha! " : ""}Vuelve mañana para que sean {n + 1}.
     </p>
   );

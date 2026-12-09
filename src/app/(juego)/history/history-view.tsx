@@ -39,7 +39,7 @@ export function HistoryView() {
 
   return (
     <div>
-      <PageTitle kicker="Todas las temporadas" title="Historial">
+      <PageTitle icon="historial" kicker="Todas las temporadas" title="Historial">
         Busca una palabra y descubre quién fue el primero en escribirla cada año… y todos los que llegaron después.
       </PageTitle>
 

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Icon } from "@/components/icons";
 import { applyA11y, PROFILES, profileOf, readA11y, STANDARD, type A11ySettings, type FontChoice } from "@/lib/a11y";
 
 export type Theme = "clasico" | "moderno" | "blanco";
@@ -38,7 +39,7 @@ export function ThemeToggle({ variant = "chip" }: { variant?: "chip" | "link" })
   const button =
     variant === "link" ? (
       <button type="button" onClick={() => setOpen(true)} className="hover:underline">
-        🎨 Estilo y accesibilidad
+        <Icon name="ajustes" className="inline size-4 -mt-0.5" /> Estilo y accesibilidad
       </button>
     ) : (
       <button
@@ -51,7 +52,7 @@ export function ThemeToggle({ variant = "chip" }: { variant?: "chip" | "link" })
           custom ? "border-gold/70" : "border-line"
         }`}
       >
-        <span aria-hidden>🎨</span>
+        <Icon name="ajustes" className="size-4" />
         <span className="hidden sm:inline">Pantalla</span>
       </button>
     );

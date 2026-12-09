@@ -3,6 +3,8 @@ import Link from "next/link";
 import "@fontsource/cormorant-garamond/latin-700.css";
 import "@fontsource/eb-garamond/latin-400-italic.css";
 import { PressBand } from "@/components/press-band";
+import { Icon, IconTile } from "@/components/icons";
+import { Greeting } from "@/components/greeting";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LegalLinks } from "@/components/legal/legal-links";
 import { LEGAL } from "@/lib/legal";
@@ -32,45 +34,43 @@ export default function Portada() {
             First<span className="text-gradient">One</span>
           </span>
         </div>
-        <h1 className="mt-8 text-center font-display font-black text-2xl sm:text-4xl leading-tight tracking-tight">
-          ¿Qué te apetece hoy?
-        </h1>
+        <Greeting />
 
         <div className="mt-6 grid gap-3">
           <Link
             href="/jugar"
-            className="group card px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-4 hover:border-lime/60 transition-colors"
+            className="group card fo-feature px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-4 hover:border-lime/60 transition-colors"
           >
-            <span className="text-4xl" aria-hidden>🥇</span>
+            <IconTile name="medalla" size="lg" solid />
             <span className="flex-1 min-w-0">
               <span className="block font-display font-black text-xl sm:text-2xl leading-tight">Adueñarte de palabras</span>
               <span className="block text-sm text-muted">Sé el primero del mundo en escribir cada palabra.</span>
             </span>
-            <span className="text-2xl text-lime group-hover:translate-x-1 transition-transform" aria-hidden>→</span>
+            <Icon name="flecha" className="size-6 shrink-0 group-hover:translate-x-1 transition-transform" />
           </Link>
 
           <Link
             href="/juegos"
             className="group rounded-3xl px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-4 border-2 border-[#d9c9a3] bg-[#f7f0e1] text-[#2b2622]"
           >
-            <span className="text-4xl" aria-hidden>🎲</span>
+            <IconTile name="juegos" size="lg" />
             <span className="flex-1 min-w-0">
               <span className="block font-[family-name:'Cormorant_Garamond'] font-bold text-2xl sm:text-3xl leading-tight">Juegos de palabras</span>
               <span className="block text-sm text-[#6b6256]">La palabra oculta, sopa de letras, refranes… Nuevos cada día.</span>
             </span>
-            <span className="text-2xl group-hover:translate-x-1 transition-transform" aria-hidden>→</span>
+            <Icon name="flecha" className="size-6 shrink-0 group-hover:translate-x-1 transition-transform" />
           </Link>
 
           <Link
             href="/lectura"
             className="group rounded-3xl px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-4 border-2 border-[#d9c9a3] bg-[#fbf5e6] text-[#2b2b2b]"
           >
-            <span className="text-4xl" aria-hidden>📚</span>
+            <IconTile name="lectura" size="lg" />
             <span className="flex-1 min-w-0">
               <span className="block font-sans font-bold text-xl sm:text-2xl leading-tight">Leer y escribir mejor</span>
               <span className="block text-sm text-[#4a4a4a]">Actividades para niños y niñas con dislexia.</span>
             </span>
-            <span className="text-2xl text-[#2f6f6a] group-hover:translate-x-1 transition-transform" aria-hidden>→</span>
+            <Icon name="flecha" className="size-6 shrink-0 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 

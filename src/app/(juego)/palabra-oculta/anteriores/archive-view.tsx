@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { Icon } from "@/components/icons";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { MAX_ATTEMPTS } from "@/lib/oculta/game";
@@ -84,7 +85,7 @@ export function ArchiveView() {
       </div>
       <div className="mt-4 text-center">
         <Link href="/palabra-oculta" className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-bold hover:border-lime/60">
-          🔎 Ir a la palabra de hoy
+          <Icon name="oculta" className="size-4" /> Ir a la palabra de hoy
         </Link>
       </div>
     </div>

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { countryFlag } from "@/lib/countries";
 import { useNow } from "@/lib/hooks/use-now";
+import { Icon, IconTile } from "@/components/icons";
 import { foldWord, MAX_ATTEMPTS, msToNextDay, shareText, type Mark } from "@/lib/oculta/game";
 import type { GuessResponse, OcultaState, Row } from "@/lib/oculta/types";
 import { emptyLocal, readLocal, writeLocal, type Local } from "@/lib/oculta/local";
@@ -187,6 +188,7 @@ export function OcultaView({ day: askedDay }: { day?: string }) {
     <div className="oculta pt-6 pb-4 max-w-xl mx-auto">
       <div className="rounded-3xl border border-[#d9c9a3] bg-[#f7f0e1] text-[#2b2622] shadow-2xl px-4 sm:px-8 py-6">
         <header className="text-center">
+          <IconTile name="oculta" size="md" solid className="mb-2" />
           <p className="text-[11px] uppercase tracking-[0.3em] text-[#8a7a5c]">
             {info ? `N.º ${info.number} · ${formatDay(info.day)}${info.today ? "" : " · palabra anterior"}` : " "}
           </p>
@@ -310,10 +312,10 @@ export function OcultaView({ day: askedDay }: { day?: string }) {
 
       <div className="mt-4 text-center">
         <Link href="/palabra-oculta/anteriores" className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-bold hover:border-lime/60">
-          📚 Palabras anteriores
+          <Icon name="calendario" className="size-4" /> Palabras anteriores
         </Link>
         <Link href="/juegos" className="ml-2 inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-bold hover:border-lime/60">
-          🎲 Más juegos
+          <Icon name="juegos" className="size-4" /> Más juegos
         </Link>
       </div>
     </div>

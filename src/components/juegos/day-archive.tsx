@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { Icon } from "@/components/icons";
 import { useEffect, useState } from "react";
 import { pastDays, dayNumber } from "@/lib/oculta/game";
 import { PaperCard } from "./paper";
@@ -16,7 +17,7 @@ export function DayArchive({ game, path, status }: { game: string; path: string;
 
   return (
     <div className="pt-6 pb-4 max-w-xl mx-auto">
-      <PaperCard kicker={game} title="Días anteriores" subtitle="¿Te perdiste alguno? Juégalo ahora.">
+      <PaperCard icon="calendario" kicker={game} title="Días anteriores" subtitle="¿Te perdiste alguno? Juégalo ahora.">
         {!rows ? (
           <p className="mt-6 text-center text-sm text-[#6b6256]">Cargando…</p>
         ) : rows.length === 0 ? (
@@ -55,10 +56,10 @@ export function ArchiveLinks({ path, label }: { path: string; label: string }) {
   return (
     <div className="mt-4 flex flex-wrap justify-center gap-2">
       <Link href={`${path}/anteriores`} className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-bold hover:border-lime/60">
-        📚 {label}
+        <Icon name="calendario" className="size-4" /> {label}
       </Link>
       <Link href="/juegos" className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-bold hover:border-lime/60">
-        🎲 Más juegos
+        <Icon name="juegos" className="size-4" /> Más juegos
       </Link>
     </div>
   );
