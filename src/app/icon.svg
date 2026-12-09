@@ -1,11 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect x="24" y="24" width="464" height="464" rx="124" fill="#8C2F39"/>
-  <rect x="50" y="50" width="412" height="412" rx="100" fill="none" stroke="#C9A13B" stroke-width="7"/>
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9FF6E"/><stop offset="1" stop-color="#A6F000"/></linearGradient>
+    <linearGradient id="agold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".5" stop-color="#FFC83D"/><stop offset="1" stop-color="#E08A00"/></linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="124" fill="url(#abg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="124" fill="none" stroke="#07060B" stroke-opacity=".08" stroke-width="4"/>
   <!-- "1" -->
-  <path d="M246 140 H346 V404 H258 V256 L182 294 L162 220 Z" fill="#F3EAD8"/>
+  <path d="M246 140 H346 V404 H258 V256 L182 294 L162 220 Z" fill="#07060B"/>
   <!-- corona -->
   <g transform="translate(316 44) rotate(18)">
-    <path d="M0 74 L10 18 L42 50 L66 0 L90 50 L122 18 L132 74 Z" fill="#C9A13B" stroke="#2B2622" stroke-width="8" stroke-linejoin="round"/>
-    <rect x="-2" y="74" width="136" height="22" rx="8" fill="#C9A13B" stroke="#2B2622" stroke-width="8"/>
+    <path d="M0 74 L10 18 L42 50 L66 0 L90 50 L122 18 L132 74 Z" fill="url(#agold)" stroke="#07060B" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="-2" y="74" width="136" height="22" rx="8" fill="url(#agold)" stroke="#07060B" stroke-width="8"/>
   </g>
 </svg>
