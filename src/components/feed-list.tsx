@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import type { FeedItem } from "@/lib/hooks/use-live-feed";
 import { MedalBadge } from "./medal";
 import { UserLink } from "./user-link";
+import { Avatar } from "./avatar";
 import { timeAgo } from "@/lib/time/year";
 
 /** Re-render periódico para refrescar los "hace X s". */
@@ -62,13 +63,14 @@ export function FeedList({ items, big = false }: { items: FeedItem[]; big?: bool
               </span>
               <Link
                 href={`/history?word=${encodeURIComponent(item.word)}`}
-                className={`font-display font-bold truncate hover:text-lime transition-colors ${big ? "text-xl sm:text-2xl" : "text-base"} ${item.position === 1 ? "" : "text-text/80"}`}
+                className={`shrink-0 max-w-[55%] font-display font-bold truncate hover:text-lime transition-colors ${big ? "text-xl sm:text-2xl" : "text-base"} ${item.position === 1 ? "" : "text-text/80"}`}
               >
                 {item.word}
               </Link>
-              <span className="ml-auto flex items-center gap-2 text-sm text-muted shrink-0">
-                <UserLink username={item.username} country={item.country} className="truncate max-w-28 sm:max-w-40" />
-                <span className="font-mono text-[11px] w-16 text-right">{timeAgo(item.claimed_at)}</span>
+              <span className="ml-auto min-w-0 flex items-center justify-end gap-2 text-sm text-muted">
+                {item.username && <Avatar username={item.username} path={item.avatar} className={big ? "size-7 text-xs" : "size-6 text-[11px]"} />}
+                <UserLink username={item.username} country={item.country} className="min-w-0 truncate sm:max-w-40" />
+                <span className="shrink-0 whitespace-nowrap font-mono text-[11px] w-16 text-right">{timeAgo(item.claimed_at)}</span>
               </span>
             </div>
           </motion.li>

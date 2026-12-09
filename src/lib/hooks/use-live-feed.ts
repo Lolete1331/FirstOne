@@ -11,6 +11,8 @@ export type FeedItem = {
   claimed_at: string;
   username: string | null;
   country: string | null;
+  /** ruta de la foto de perfil (null si no tiene) */
+  avatar?: string | null;
   /** true si llegó por tiempo real (para animarlo) */
   fresh?: boolean;
 };
