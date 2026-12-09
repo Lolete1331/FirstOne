@@ -70,7 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Estilo elegido por el jugador (clásico por defecto), antes de pintar nada para que no parpadee. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("fo-theme");if(t==="moderno"||t==="clasico"||t==="blanco"){document.documentElement.dataset.theme=t;}}catch(e){}` + A11Y_INIT_SCRIPT,
+            __html: `try{var t=localStorage.getItem("fo-theme-2");if(t==="moderno"||t==="clasico"||t==="blanco"){document.documentElement.dataset.theme=t;}}catch(e){}` + A11Y_INIT_SCRIPT,
           }}
         />
       </head>

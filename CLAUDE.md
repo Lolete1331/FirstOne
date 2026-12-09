@@ -168,7 +168,7 @@ a las estadísticas (pendiente de decidir).
    Descartados por el dueño: logo burdeos, tarjetas de muchos colores, todo burdeos.
    Antes: 5. ~~Aspecto «de diccionario»~~ hecho (16-nov): estilo clásico POR DEFECTO (`<html data-theme="clasico">`, colores y
    letras en `globals.css` bajo `[data-theme="clasico"]`), con botón 🎨 en la cabecera, la portada y los pies para
-   cambiar al moderno (`src/components/theme-toggle.tsx`, se guarda en localStorage `fo-theme`). La sección de lectura
+   cambiar al moderno (`src/components/theme-toggle.tsx`, se guarda en localStorage `fo-theme`; desde el 9-dic `fo-theme-2`, para que todos volvieran al blanco). La sección de lectura
    (`.lx-root`) conserva sus letras para dislexia.
    **Pantalla a tu medida** (23-nov): el botón 🎨 (`theme-toggle.tsx`) abre un panel con estilo clásico/moderno, modos según la
    necesidad (Estándar por defecto, Dislexia, Baja visión, Daltonismo, Concentración/TDAH, Mareo con el movimiento) y ajustes

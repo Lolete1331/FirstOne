@@ -5,7 +5,8 @@ import { Icon } from "@/components/icons";
 import { applyA11y, PROFILES, profileOf, readA11y, STANDARD, type A11ySettings, type FontChoice } from "@/lib/a11y";
 
 export type Theme = "clasico" | "moderno" | "blanco";
-export const THEME_KEY = "fo-theme";
+// «-2»: el 9-dic-2026 se volvió al blanco para todos; la elección anterior («fo-theme») ya no se lee.
+export const THEME_KEY = "fo-theme-2";
 const THEME_COLOR: Record<Theme, string> = { clasico: "#f3ead8", moderno: "#07060b", blanco: "#ffffff" };
 
 /** Aplica el estilo elegido (se guarda en este navegador). */
