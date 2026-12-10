@@ -8,8 +8,9 @@ import { Icon, IconTile, type IconName } from "./icons";
 import { useAuth } from "./auth-provider";
 import { Avatar } from "./avatar";
 
-/** En el móvil caben 4 apartados fijos; el resto va en «Más». */
-const MAIN = NAV_ITEMS.slice(0, 4);
+/** En el móvil caben 4 apartados fijos (solo iconos); el resto va en «Más». */
+const MAIN_ICONS: Partial<Record<string, IconName>> = { "/jugar": "inicio", "/juegos": "dado" };
+const MAIN = NAV_ITEMS.slice(0, 4).map((i) => ({ ...i, icon: MAIN_ICONS[i.href] ?? i.icon, label: i.href === "/jugar" ? "Inicio" : i.label }));
 const MORE: { href: string; label: string; hint: string; icon: IconName }[] = [
   ...NAV_ITEMS.slice(4).map((i) => ({
     ...i,
@@ -51,7 +52,7 @@ export function BottomNav() {
       transition={{ type: "spring", stiffness: 500, damping: 38 }}
     />
   );
-  const itemClass = "relative w-full flex flex-col items-center gap-0.5 rounded-full py-1.5 text-[10.5px] font-medium whitespace-nowrap tracking-tight";
+  const itemClass = "relative w-full grid place-items-center rounded-full py-3";
 
   return (
     <>
@@ -128,10 +129,9 @@ export function BottomNav() {
             const active = !open && isActive(pathname, item.href);
             return (
               <li key={item.href}>
-                <Link href={item.href} aria-current={active ? "page" : undefined} className={itemClass}>
+                <Link href={item.href} aria-current={active ? "page" : undefined} aria-label={item.label} title={item.label} className={itemClass}>
                   {active && pill}
-                  <Icon name={item.icon} className={`relative size-[22px] ${active ? "fo-nav-on" : "text-muted"}`} />
-                  <span className={`relative ${active ? "text-text font-bold" : "text-muted"}`}>{item.label}</span>
+                  <Icon name={item.icon} className={`relative size-[26px] ${active ? "fo-nav-on" : "text-muted"}`} strokeWidth={active ? 2.2 : 1.9} />
                 </Link>
               </li>
             );
@@ -142,11 +142,11 @@ export function BottomNav() {
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
               aria-controls="fo-mas"
+              aria-label={open ? "Cerrar" : "Más apartados"}
               className={itemClass}
             >
               {(open || moreActive) && pill}
-              <Icon name="mas" className={`relative size-[22px] ${open || moreActive ? "fo-nav-on" : "text-muted"}`} />
-              <span className={`relative ${open || moreActive ? "text-text font-bold" : "text-muted"}`}>{open ? "Cerrar" : "Más"}</span>
+              <Icon name="mas" className={`relative size-[26px] ${open || moreActive ? "fo-nav-on" : "text-muted"}`} strokeWidth={2.4} />
             </button>
           </li>
         </ul>

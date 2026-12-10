@@ -42,7 +42,9 @@ export type IconName =
   | "menu"
   | "mas"
   | "perfil"
-  | "info";
+  | "info"
+  | "inicio"
+  | "dado";
 
 const P: Record<IconName, React.ReactNode> = {
   corona: <path d="M3 18 L4.5 7 L9 11.5 L12 5 L15 11.5 L19.5 7 L21 18 Z M3 21 H21" />,
@@ -259,6 +261,25 @@ const P: Record<IconName, React.ReactNode> = {
     <>
       <circle cx={12} cy={12} r={9} />
       <path d="M12 11 V16.5 M12 7.6 V7.7" />
+    </>
+  ),
+  inicio: (
+    <>
+      <path d="M3.5 11 L12 4 L20.5 11" />
+      <path d="M5.5 9.5 V20 H18.5 V9.5" />
+      <path d="M10 20 V14.5 H14 V20" />
+    </>
+  ),
+  dado: (
+    <>
+      <path d="M12 3 L20 7.5 L12 12 L4 7.5 Z" />
+      <path d="M4 7.5 V16.5 L12 21 L20 16.5 V7.5 M12 12 V21" />
+      <circle cx={12} cy={7.5} r={0.95} />
+      <circle cx={6.4} cy={11.6} r={0.95} />
+      <circle cx={9.6} cy={17} r={0.95} />
+      <circle cx={14} cy={13.1} r={0.95} />
+      <circle cx={16} cy={14.3} r={0.95} />
+      <circle cx={18} cy={15.4} r={0.95} />
     </>
   ),
   pluma: (

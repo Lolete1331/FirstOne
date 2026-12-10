@@ -21,12 +21,12 @@ export function Medal({ size = 120, animate = true, label = "1" }: { size?: numb
           <stop offset="1" stopColor="#C77800" />
         </linearGradient>
         <linearGradient id="medal-ribbon-a" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FF2E88" />
-          <stop offset="1" stopColor="#B3125B" />
+          <stop offset="0" stopColor="#FF2E88" className="fo-rib-a1" />
+          <stop offset="1" stopColor="#B3125B" className="fo-rib-a2" />
         </linearGradient>
         <linearGradient id="medal-ribbon-b" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#22E4FF" />
-          <stop offset="1" stopColor="#0E8FA8" />
+          <stop offset="0" stopColor="#22E4FF" className="fo-rib-b1" />
+          <stop offset="1" stopColor="#0E8FA8" className="fo-rib-b2" />
         </linearGradient>
       </defs>
       {/* Cinta */}

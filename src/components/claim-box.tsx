@@ -13,6 +13,7 @@ import { MAX_WORD_LENGTH, normalizeWord } from "@/lib/words/normalize";
 import { formatClaimDate, formatPreciseTime } from "@/lib/time/year";
 import { UserLink } from "./user-link";
 import { DefinitionButton } from "./definition-button";
+import { Icon, IconTile } from "./icons";
 import { ShareWordButton } from "./share-word-button";
 import Link from "next/link";
 
@@ -21,9 +22,9 @@ function DiplomaLink({ word, year }: { word: string; year?: number }) {
   return (
     <Link
       href={`/diploma/${encodeURIComponent(word)}/${year}`}
-      className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gold/10 text-gold px-3.5 py-1.5 text-sm font-bold hover:bg-gold/20 transition-colors"
+      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-sm font-bold hover:border-lime transition-colors"
     >
-      🖨️ <span>Diploma</span>
+      Diploma
     </Link>
   );
 }
@@ -174,7 +175,7 @@ export function ClaimBox() {
                   <span className="text-danger/90">✗ no está en el diccionario</span>
                 ) : hint.total > 0 ? (
                   <span className="text-muted flex items-center gap-2">
-                    👑 de <b className="text-text">{hint.owner ? `@${hint.owner}` : "cuenta eliminada"}</b> · {fmt(hint.total)}{" "}
+                    <Icon name="corona" className="inline size-4 -mt-0.5" /> de <b className="text-text">{hint.owner ? `@${hint.owner}` : "cuenta eliminada"}</b> · {fmt(hint.total)}{" "}
                     {hint.total === 1 ? "persona" : "personas"}
                     <DefinitionButton word={hint.word} variant="icon" />
                   </span>
@@ -277,7 +278,7 @@ function ResultCard({ r, onClose }: { r: ClaimResponse; onClose: () => void }) {
   switch (r.status) {
     case "won":
       return shell(
-        "border-gold/50 shadow-[0_0_80px_rgb(255_200_61/0.25)]",
+        "fo-won border-lime/70 shadow-[0_0_80px_rgb(166_240_0/0.28)]",
         <>
           <div className="flex justify-center -mt-2 mb-2">
             <Medal size={110} />
@@ -286,17 +287,17 @@ function ResultCard({ r, onClose }: { r: ClaimResponse; onClose: () => void }) {
             initial={{ scale: 0.5, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.25, type: "spring", stiffness: 400, damping: 12 }}
-            className="font-display font-black text-3xl sm:text-5xl text-gold"
+            className="font-display font-black text-3xl sm:text-5xl"
           >
-            ¡Eres el primero!
+            ¡Eres el <span className="text-gradient">primero</span>!
           </motion.p>
           <p className="mt-3 text-lg">
-            <b className="font-display text-2xl">{r.word}</b> es {me ? <b className="text-gold">de {me}</b> : "tuya"} durante todo {r.year}.
+            <b className="font-display text-2xl">{r.word}</b> es {me ? <b className="text-gradient">de {me}</b> : "tuya"} durante todo {r.year}.
           </p>
           <p className="mt-2 text-sm text-muted font-mono">Reclamada a las {r.claimed_at && formatPreciseTime(r.claimed_at)}</p>
           {r.word && (
             <div className="mt-4 flex flex-wrap justify-center gap-2">
-              <ShareWordButton word={r.word} owner={profile?.username ?? null} className="inline-flex items-center gap-1.5 rounded-full bg-gold text-bg px-3.5 py-1.5 text-sm font-bold hover:brightness-110 transition" />
+              <ShareWordButton word={r.word} owner={profile?.username ?? null} className="inline-flex items-center gap-1.5 rounded-full bg-lime text-bg px-5 py-2 text-sm font-bold hover:brightness-105 transition" />
               <DefinitionButton word={r.word} />
               <DiplomaLink word={r.word} year={r.year} />
             </div>
@@ -320,21 +321,21 @@ function ResultCard({ r, onClose }: { r: ClaimResponse; onClose: () => void }) {
       );
     case "already_yours":
       return shell(
-        r.position === 1 ? "border-gold/40" : "border-line",
+        r.position === 1 ? "border-lime/60" : "border-line",
         <>
           {r.position === 1 ? (
             <>
               <div className="flex justify-center mb-2">
                 <Medal size={56} animate={false} />
               </div>
-              <p className="font-display font-black text-2xl">Ya es tuya 🥇</p>
-              {me && <p className="mt-1 text-gold font-bold">«{r.word}» es de {me}</p>}
+              <p className="font-display font-black text-2xl">Ya es tuya</p>
+              {me && <p className="mt-1 font-bold"><span className="text-gradient">«{r.word}» es de {me}</span></p>}
               <p className="mt-2 text-muted">
                 Reclamaste <b className="text-text">{r.word}</b> el {r.claimed_at && formatClaimDate(r.claimed_at)}
               </p>
               {r.word && (
                 <div className="mt-3 flex flex-wrap justify-center gap-2">
-                  <ShareWordButton word={r.word} owner={profile?.username ?? null} className="inline-flex items-center gap-1.5 rounded-full bg-gold text-bg px-3.5 py-1.5 text-sm font-bold hover:brightness-110 transition" />
+                  <ShareWordButton word={r.word} owner={profile?.username ?? null} className="inline-flex items-center gap-1.5 rounded-full bg-lime text-bg px-5 py-2 text-sm font-bold hover:brightness-105 transition" />
                   <DiplomaLink word={r.word} year={r.year} />
                 </div>
               )}
@@ -354,7 +355,7 @@ function ResultCard({ r, onClose }: { r: ClaimResponse; onClose: () => void }) {
       return shell(
         "border-danger/40",
         <>
-          <p className="text-4xl mb-2">📕</p>
+          <div className="mb-3 flex justify-center"><IconTile name="lectura" /></div>
           <p className="font-display font-black text-xl sm:text-2xl">Esa palabra no está en el diccionario de la RAE</p>
           <p className="mt-2 text-sm text-muted">
             Valen los lemas del diccionario en singular, en masculino o femenino: <i>abogado</i>, <i>abogada</i>… pero no{" "}
@@ -366,7 +367,7 @@ function ResultCard({ r, onClose }: { r: ClaimResponse; onClose: () => void }) {
       return shell(
         "border-pink/40",
         <>
-          <p className="text-4xl mb-2">🔥</p>
+          <div className="mb-3 flex justify-center"><IconTile name="rayo" /></div>
           <p className="font-display font-black text-2xl">¡Frena, máquina!</p>
           <p className="mt-2 text-muted">Máximo 10 palabras por minuto. Respira y vuelve en unos segundos.</p>
         </>,
@@ -375,7 +376,7 @@ function ResultCard({ r, onClose }: { r: ClaimResponse; onClose: () => void }) {
       return shell(
         "border-danger/40",
         <>
-          <p className="text-4xl mb-2">⛔</p>
+          <div className="mb-3 flex justify-center"><IconTile name="salvavidas" /></div>
           <p className="font-display font-black text-2xl">Tu cuenta está bloqueada</p>
           <p className="mt-2 text-muted">Un administrador ha suspendido tu cuenta por incumplir las reglas del juego.</p>
         </>,

@@ -499,6 +499,12 @@ body {
 [data-theme="blanco"] .fo-tile { background: #effcd2; color: var(--brand-ink); }
 [data-theme="blanco"] .fo-tile-solid { background: var(--lime); color: #111114; }
 [data-theme="blanco"] .fo-nav-on { color: #111114; }
+/* Medalla: lazo con los colores de la marca (verde y negro) y tarjeta de «¡Eres el primero!» con borde verde. */
+[data-theme="blanco"] .fo-rib-a1 { stop-color: #b8ff2e; }
+[data-theme="blanco"] .fo-rib-a2 { stop-color: #7fb800; }
+[data-theme="blanco"] .fo-rib-b1 { stop-color: #3a3a40; }
+[data-theme="blanco"] .fo-rib-b2 { stop-color: #111114; }
+:root[data-theme="blanco"] .card.fo-won { border: 2px solid var(--lime) !important; box-shadow: 0 0 0 6px rgb(166 240 0 / 0.18), 0 20px 60px rgb(0 0 0 / 0.12) !important; }
 [data-theme="blanco"] .fo-nav-pill { background: var(--lime) !important; box-shadow: none !important; }
 /* Tarjeta destacada: verde de la marca */
 :root[data-theme="blanco"] .fo-feature.fo-feature {

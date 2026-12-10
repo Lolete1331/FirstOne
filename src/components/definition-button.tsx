@@ -1,4 +1,5 @@
 "use client";
+import { Icon } from "./icons";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
@@ -7,7 +8,7 @@ import { useHydrated } from "@/lib/hooks/use-hydrated";
 
 const cache = new Map<string, DefinitionResult>();
 
-/** Botón «📖 Significado» que abre una hoja con la definición de la palabra. */
+/** Botón «Significado» que abre una hoja con la definición de la palabra. */
 export function DefinitionButton({ word, variant = "pill", className = "" }: { word: string; variant?: "pill" | "icon"; className?: string }) {
   const [open, setOpen] = useState(false);
   const hydrated = useHydrated();
@@ -22,11 +23,11 @@ export function DefinitionButton({ word, variant = "pill", className = "" }: { w
         aria-label={`Ver el significado de ${word}`}
         className={
           variant === "icon"
-            ? `inline-grid place-items-center size-7 rounded-full bg-surface-2 border border-line hover:border-cyan/60 text-sm ${className}`
-            : `inline-flex items-center gap-1.5 rounded-full border border-cyan/40 bg-cyan/10 text-cyan px-3.5 py-1.5 text-sm font-bold hover:bg-cyan/20 transition-colors ${className}`
+            ? `inline-grid place-items-center size-7 rounded-full bg-surface-2 border border-line hover:border-lime text-muted hover:text-text ${className}`
+            : `inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-sm font-bold hover:border-lime transition-colors ${className}`
         }
       >
-        📖{variant === "pill" && <span>Significado</span>}
+        {variant === "pill" ? <span>Significado</span> : <Icon name="lectura" className="size-4" />}
       </button>
       {hydrated &&
         createPortal(<AnimatePresence>{open && <DefinitionSheet word={word} onClose={() => setOpen(false)} />}</AnimatePresence>, document.body)}
@@ -86,7 +87,7 @@ function DefinitionSheet({ word, onClose }: { word: string; onClose: () => void 
         <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-line sm:hidden" />
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-cyan">📖 Significado</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-cyan">Significado</p>
             <h2 className="mt-1 font-display font-black text-3xl sm:text-4xl break-words">{word}</h2>
             {data && data !== "error" && data.note && <p className="mt-1 text-sm text-muted">{data.note}</p>}
           </div>

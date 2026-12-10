@@ -20,7 +20,7 @@ export function ShareWordButton({ word, owner, className = "" }: { word: string;
   };
   return (
     <button onClick={share} className={className || "rounded-full bg-[#2b2622] text-[#f7f0e1] font-bold px-5 py-2.5 text-sm"}>
-      {copied ? "¡Enlace copiado!" : "📤 Compartir"}
+      {copied ? "¡Enlace copiado!" : "Compartir"}
     </button>
   );
 }
