@@ -1,7 +1,9 @@
 # FirstOne — contexto para Claude
 
 Juego web en producción en **https://firstone.es**: cada palabra del español solo puede tener
-un dueño al año (la primera persona del mundo que la escribe). Reinicio el 1 de enero 00:00 UTC.
+un dueño al año (la primera persona del mundo que la escribe). Reinicio el 1 de enero a las **00:00 hora de España**
+(Europe/Madrid; decisión del dueño el 31-dic-2026, antes era 00:00 UTC: `current_game_year`, `year_start`, columna generada
+`claims.year` y `_claim_word_at` usan Europe/Madrid; en la web `src/lib/time/year.ts`). Los juegos diarios siguen cambiando a las 00:00 UTC.
 Los dueños del proyecto no son programadores: explícales los cambios en español, sin tecnicismos.
 
 Lee también `AGENTS.md` (Next.js 16 tiene cambios importantes) y `README.md` (arquitectura y despliegue).
