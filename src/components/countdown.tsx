@@ -12,7 +12,7 @@ export function CountdownChip() {
   const p = countdownParts(nextResetAt(now), now);
   return (
     <span
-      title={`Reinicio: 1 de enero de ${currentGameYear(now) + 1}, 00:00 UTC`}
+      title={`Reinicio: 1 de enero de ${currentGameYear(now) + 1}, 00:00 (hora de España)`}
       className="hidden sm:flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 font-mono text-xs text-muted"
     >
       <span className="size-1.5 rounded-full bg-pink animate-pulse" />
@@ -56,7 +56,7 @@ export function CountdownBig() {
         <p className="text-xs uppercase tracking-[0.2em] text-muted">
           La carrera {year ?? ""} termina en
         </p>
-        <p className="text-xs font-mono text-muted">1 ene · 00:00 UTC</p>
+        <p className="text-xs font-mono text-muted">1 ene · 00:00 hora de España</p>
       </div>
       <div className="flex items-end justify-between text-3xl sm:text-4xl">
         <Digit value={p ? String(p.days) : "—"} label="días" />

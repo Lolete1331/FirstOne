@@ -39,7 +39,7 @@ export default function AvisoLegalPage() {
         <li>
           El juego es gratuito y <b>pagar nunca dará ventaja</b>: nadie puede comprar palabras ni prioridad.
         </li>
-        <li>Cada 1 de enero a las 00:00 (hora UTC) empieza una carrera nueva; los resultados anteriores quedan en el historial.</li>
+        <li>Cada 1 de enero a las 00:00 (hora de España) empieza una carrera nueva; los resultados anteriores quedan en el historial.</li>
       </ul>
       <p>
         Si alguien incumple estas normas podemos anular sus palabras, ocultar contenido ofensivo o bloquear su cuenta, para

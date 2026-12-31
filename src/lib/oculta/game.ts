@@ -1,7 +1,7 @@
 /**
  * «La palabra oculta» — reglas del juego (sin dependencias del servidor; también se usa en el navegador).
  *
- *  - Una palabra al día, la misma para todo el mundo. El día cambia a las 00:00 UTC (como el juego principal).
+ *  - Una palabra al día, la misma para todo el mundo. El día cambia a las 00:00 UTC.
  *  - Longitud variable (4 a 8 letras) y 6 intentos. Pedir una pista (la definición) gasta un intento.
  *  - Las tildes y la diéresis no cuentan (á = a, ü = u); la ñ sí es una letra distinta.
  */
