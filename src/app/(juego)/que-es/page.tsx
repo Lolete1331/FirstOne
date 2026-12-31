@@ -28,7 +28,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "¿Cuándo se reinicia el juego?",
-    a: "Cada 1 de enero a las 00:00 (hora UTC) empieza una carrera nueva y todas las palabras vuelven a estar libres. Los resultados de cada año se guardan en un historial público, así que siempre se puede consultar quién fue el primero en escribir cada palabra cada año.",
+    a: "Cada 1 de enero a las 00:00 (hora de España) empieza una carrera nueva y todas las palabras vuelven a estar libres. Los resultados de cada año se guardan en un historial público, así que siempre se puede consultar quién fue el primero en escribir cada palabra cada año.",
   },
   {
     q: "¿Es gratis?",

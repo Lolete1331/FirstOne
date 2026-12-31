@@ -1,18 +1,21 @@
 /**
- * Utilidades de tiempo del juego. El año de juego SIEMPRE se calcula en UTC:
- * el reinicio es el 1 de enero a las 00:00 UTC para todo el mundo.
+ * Utilidades de tiempo del juego. El año de juego se calcula con la hora de España (Europe/Madrid):
+ * el reinicio es el 1 de enero a las 00:00 de España (decisión del dueño, 31-dic-2026).
  * (La fuente de verdad es Postgres; esto es para la UI: cuenta atrás, textos…)
  */
 
+export const GAME_TIME_ZONE = "Europe/Madrid";
+
 export function currentGameYear(now: Date = new Date()): number {
-  return now.getUTCFullYear();
+  return Number(new Intl.DateTimeFormat("en", { year: "numeric", timeZone: GAME_TIME_ZONE }).format(now));
 }
 
+/** 1 de enero a las 00:00 en España (en enero España está en UTC+1: 31-dic a las 23:00 UTC). */
 export function yearStart(year: number): Date {
-  return new Date(Date.UTC(year, 0, 1, 0, 0, 0, 0));
+  return new Date(Date.UTC(year, 0, 1, 0, 0, 0, 0) - 60 * 60 * 1000);
 }
 
-/** Próximo reinicio: 1 de enero del año siguiente, 00:00:00.000 UTC. */
+/** Próximo reinicio: 1 de enero del año siguiente, 00:00 hora de España. */
 export function nextResetAt(now: Date = new Date()): Date {
   return yearStart(currentGameYear(now) + 1);
 }

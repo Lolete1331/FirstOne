@@ -22,7 +22,7 @@ const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin", "
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
 const DESCRIPTION =
-  "FirstOne es un juego online gratuito: cada palabra del español solo puede tener un dueño al año, la primera persona del mundo que la escribe. El 1 de enero a las 00:00 UTC todo se reinicia.";
+  "FirstOne es un juego online gratuito: cada palabra del español solo puede tener un dueño al año, la primera persona del mundo que la escribe. El 1 de enero a las 00:00 (hora de España) todo se reinicia.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://firstone.es"),

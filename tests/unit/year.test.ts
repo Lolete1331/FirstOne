@@ -10,32 +10,33 @@ import {
   yearProgress,
 } from "@/lib/time/year";
 
-describe("año de juego (UTC)", () => {
-  it("el año cambia exactamente el 1 de enero a las 00:00 UTC", () => {
-    expect(currentGameYear(new Date("2026-12-31T23:59:59.999Z"))).toBe(2026);
-    expect(currentGameYear(new Date("2027-01-01T00:00:00.000Z"))).toBe(2027);
+describe("año de juego (hora de España)", () => {
+  it("el año cambia el 1 de enero a las 00:00 de España (23:00 UTC del 31)", () => {
+    expect(currentGameYear(new Date("2026-12-31T22:59:59.999Z"))).toBe(2026);
+    expect(currentGameYear(new Date("2026-12-31T23:00:00.000Z"))).toBe(2027);
   });
 
   it("no depende de la zona horaria del usuario", () => {
-    // Medianoche en Madrid (UTC+1) sigue siendo 2026 en UTC.
-    expect(currentGameYear(new Date("2027-01-01T00:30:00+01:00"))).toBe(2026);
-    // 31 dic 20:00 en Ciudad de México (UTC-6) ya es 2027 en UTC.
-    expect(currentGameYear(new Date("2026-12-31T20:00:00-06:00"))).toBe(2027);
+    // Medianoche y media en Madrid: ya es 2027.
+    expect(currentGameYear(new Date("2027-01-01T00:30:00+01:00"))).toBe(2027);
+    // 31 dic 17:00 en Ciudad de México (UTC-6) = 00:00 en España: ya es 2027.
+    expect(currentGameYear(new Date("2026-12-31T17:00:00-06:00"))).toBe(2027);
+    expect(currentGameYear(new Date("2026-12-31T16:59:00-06:00"))).toBe(2026);
   });
 
   it("calcula el próximo reinicio", () => {
-    expect(nextResetAt(new Date("2026-11-09T12:00:00Z")).toISOString()).toBe("2027-01-01T00:00:00.000Z");
-    expect(nextResetAt(new Date("2027-01-01T00:00:00Z")).toISOString()).toBe("2028-01-01T00:00:00.000Z");
+    expect(nextResetAt(new Date("2026-11-09T12:00:00Z")).toISOString()).toBe("2026-12-31T23:00:00.000Z");
+    expect(nextResetAt(new Date("2026-12-31T23:00:00Z")).toISOString()).toBe("2027-12-31T23:00:00.000Z");
   });
 
   it("cuenta atrás", () => {
     const now = new Date("2026-12-30T22:58:57Z");
-    expect(countdownParts(nextResetAt(now), now)).toMatchObject({ days: 1, hours: 1, minutes: 1, seconds: 3 });
+    expect(countdownParts(nextResetAt(now), now)).toMatchObject({ days: 1, hours: 0, minutes: 1, seconds: 3 });
     expect(countdownParts(new Date(0), now).totalMs).toBe(0); // nunca negativa
   });
 
   it("progreso del año", () => {
-    expect(yearProgress(new Date("2026-01-01T00:00:00Z"))).toBe(0);
+    expect(yearProgress(new Date("2025-12-31T23:00:00Z"))).toBe(0);
     expect(yearProgress(new Date("2026-07-02T12:00:00Z"))).toBeCloseTo(50, 0);
   });
 });
